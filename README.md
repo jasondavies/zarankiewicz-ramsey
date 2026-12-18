@@ -1,8 +1,8 @@
 # Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for C₄
 
-[Jason Davies](mailto:jason@jasondavies.com)
+Jason Davies
 
-**[Read the paper (PDF)](paper/zarankiewicz-ramsey.pdf)** · [LaTeX source](paper/zarankiewicz-ramsey.tex) · [Lean verification](#lean-verification) · [Theorem index](#theorem-index)
+[Hexagon 2612.04024](https://hexagonmath.org/2612.04024) · **[Read the paper (PDF)](paper/zarankiewicz-ramsey.pdf)** · [LaTeX source](paper/zarankiewicz-ramsey.tex) · [Lean verification](#lean-verification) · [Theorem index](#theorem-index)
 
 Two distinct rows and two distinct columns of a grid determine a rectangle.
 Can we colour a $53\times53$ grid with seven colours so that no rectangle has
