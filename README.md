@@ -1,4 +1,4 @@
-# Zarankiewicz numbers near projective planes and bipartite Ramsey bounds
+# Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for C₄
 
 [Jason Davies](mailto:jason@jasondavies.com)
 
@@ -30,10 +30,10 @@ each of those nine marks twice when subtracting the deleted rows and columns.
 At $q=7$ this leaves $8(57-8)+9=401$ marks.
 
 For the upper bound, call a row or column heavy if it has at least $q+1$
-marks. Counting how other rows meet a heavy row limits the marks shared by
-heavy rows and heavy columns. A second count looks at pairs of heavy rows.
-They can meet in at most one column. Using different integer bounds in heavy
-and light columns rules out one more mark.
+marks. Two rows can share at most one marked column. Counting how often
+heavy rows meet other rows limits how many marks can lie in both a heavy
+row and a heavy column. Counting pairs of heavy rows under this constraint
+rules out even one extra mark.
 
 [See how the four missing lines are recovered from 401 marks.](paper/figures/completion.pdf)
 
@@ -59,9 +59,9 @@ The [order-six supplement](paper/order-six.pdf) proves $z(36)\le223$.
 An [alternative cubic estimate](paper/ramsey-cubic.md) is also formalised.
 
 **Formal scope.** Lean proves $z(50)=365$, constructs both examples and
-distinguishes them. The classification of *all* extremisers in Appendix A
-uses two explicit hypotheses about planes and graphs. The enumeration of
-labelled arrays is on paper. [Details of the classification](#the-two-extremal-arrays-of-side-50).
+distinguishes them. For the [classification of all extremisers](FORMALISATION.md#the-two-extremal-arrays-of-side-50),
+the Lean proof takes two classical results on planes and graphs as explicit
+hypotheses. Appendix A also counts the labelled arrays on paper.
 
 **Use of AI.** Jason Davies directed the investigation. OpenAI’s Codex
 contributed to the mathematics, Lean proofs, computational checks and
@@ -122,7 +122,9 @@ submits the project. See [Palomar’s guide](https://palomar-registry.org/how-to
 
 ## Theorem index
 
-Declarations below belong to the `ZarRamsey` namespace.
+All declarations below belong to the `ZarRamsey` namespace. The
+[formalisation notes](FORMALISATION.md) explain how the proofs fit together
+and relate the Lean notation to the paper.
 
 `Free M` specifies a zero–one matrix in which two distinct rows share at
 most one marked column. `Upper n e` bounds the number of marks on any two
@@ -157,175 +159,6 @@ of an $n$ by $n$ grid with $q$ colours. The definitions of `side` and `bound` ar
 | Appendix A, second array and inequivalence | [Fifty.free, Fifty.size, Fifty.noCompletion, Fifty.inequivalent](ZarRamsey/Alternate.lean) |
 | Appendix A, classification with the two classical inputs | [Fifty.recovered](ZarRamsey/FiftyGraph.lean), [Johnson.Partition.dichotomy](ZarRamsey/Johnson.lean), [Fifty.MooreLabelling](ZarRamsey/FiftyLabels.lean), [Fifty.classification](ZarRamsey/FiftyIso.lean) |
 | Order-six supplement | [ThirtySix.Data.atBound](ZarRamsey/SixDegrees.lean), [upper36](ZarRamsey/OrderSix.lean) |
-
-<details>
-<summary>Checking the uniform deletion theorem</summary>
-
-`orderOfSize r` is the real root (√(4r−3)−1)/2. Writing $s$ for this root,
-`recovery r` is $\lfloor r(1+s)\rfloor$. For r ≥ 10 and
-q ≥ s(s+1)², `uniformUpper` proves
-`Upper (side q r) (bound q r (recovery r))`. The separate equality
-statements concern the unrounded bound.
-
-* [Range.lean](ZarRamsey/Range.lean) defines the statistics and bounds
-  the displacements. Its u and v equal the paper's u/q and v/q.
-* [Deficiency.lean](ZarRamsey/Deficiency.lean) proves the row estimate
-  by combining two column costs at the smaller of their two values of z.
-  [UniformCounts.lean](ZarRamsey/UniformCounts.lean) proves that
-  the statistics come from the incidence matrix in both orientations.
-* [UniformAlgebra.lean](ZarRamsey/UniformAlgebra.lean) proves the
-  combined inequality and the equality conditions over the reals.
-  Its `Gap` equals twice the paper's Δ.
-* [Saving.lean](ZarRamsey/Saving.lean) proves the largest integer rule
-  d³ + qd < q². It also constructs x ≥ 1 with x³ = q, giving the floor
-  version with saving ⌊x² − x/3⌋. For q = s³ with s ≥ 2, `savingCube`
-  proves that the largest d is s² − ⌈s/3⌉.
-* [Sharpness.lean](ZarRamsey/Sharpness.lean) deletes the complement
-  of s points and s lines within the subfield plane of order s in the
-  plane of order q = s³. It retains density above 1/q at every side
-  from one through q²+q−s² by deleting a suitable row or column at
-  each step. This obstructs even a saving of exactly q^(2/3) via the
-  colour-class inequality.
-* [Nested.lean](ZarRamsey/Nested.lean) uses planes of orders v, v²
-  and q = v⁶. The nested complements increase the upper endpoint of
-  this obstruction by ⌊(v−1)/2⌋.
-
-The Lean proofs are independent of Python. With SymPy installed,
-`python3 scripts/check_algebra.py` checks the main polynomial identities,
-signs and small thresholds separately.
-
-</details>
-
-<details>
-<summary>Additional bounds</summary>
-
-The library retains the earlier proof of the cubic estimate.
-For positive q, `cubicRoot_spec` proves that R = cubicRoot q satisfies
-4R³ ≤ 3q² < 4(R+1)³. The declaration `cubicUpper` handles every deletion
-count from zero to R when q ≥ 17. The declaration `ramseyCubic` proves
-`Forces q (q²+q+1−R)` for every integer q ≥ 7.
-
-Lean checks the 263 cases from 17 to 279 by kernel reduction. From 280
-onwards the proof uses [a discriminant](ZarRamsey/Discriminant.lean)
-and [polynomial positivity](ZarRamsey/CubicPolynomial.lean).
-Run `python3 scripts/check_ramsey_cubic.py` with SymPy installed to reproduce the
-algebra, including the [alternative derivation](paper/ramsey-cubic.md).
-
-</details>
-
-<details>
-<summary>Recognising a deleted plane</summary>
-
-In the namespace `ZarRamsey.Recovery`, [IntoPlane](ZarRamsey/Align.lean)
-allows any two injections into a plane of order q that preserve the original
-marks. A completion can add marks to old cells. `UniqueCompletion` asserts
-existence and a unique pair of bijections identifying any other completion
-with the given one, fixing the old labels on both sides.
-
-* [Equality.lean](ZarRamsey/Equality.lean) proves the degree conclusions
-  of Lemma 2 for arbitrary positive a. In [Transfer.lean](ZarRamsey/Transfer.lean)
-  the sign conditions imply a ≥ q−1−s, enough for the first crossing.
-* [TestColumns.lean](ZarRamsey/TestColumns.lean) identifies the missing
-  columns and proves the Gram identity on the retained rows.
-  [Augment.lean](ZarRamsey/Augment.lean) appends them, leaving the other
-  rows blank on these columns. [Align.lean](ZarRamsey/Align.lean)
-  proves the column identifications are forced in every completion.
-  [Recognition.lean](ZarRamsey/Recognition.lean) then completes the rows.
-* [FourRows.lean](ZarRamsey/FourRows.lean) applies the criterion for
-  four deletions when q ≥ 3. [Triangle.lean](ZarRamsey/Triangle.lean)
-  treats q = 2. [FourDeletion.lean](ZarRamsey/FourDeletion.lean)
-  proves that in every completion the missing block is a near-pencil.
-* For r = s²+s+1, [Regular.lean](ZarRamsey/Regular.lean) gives the block
-  degrees at equality for s ≥ 3 and q ≥ s(s+1)², and for s = 2 and q ≥ 7.
-  In the latter case [SevenEquality.lean](ZarRamsey/SevenEquality.lean)
-  retains both the shortfall in the overlap inequality and the integer
-  remainder on light columns. [Positive.lean](ZarRamsey/Positive.lean)
-  counts pairs of rows reached in two steps. A disagreement between
-  proposed lines forces (q−s²)² ≤ s²(s²−1)(s²−s−1). This is impossible
-  throughout the first range, and in the second range for q ≥ 8.
-
-</details>
-
-### The two extremal arrays of side 50
-
-The equality `exact50` and the two examples are unconditional.
-[BitArray.lean](ZarRamsey/BitArray.lean) reduces the incidence and
-intersection counts to finite sums of natural numbers. The kernel evaluates
-them directly with `decide +kernel`. [Hoffman.lean](ZarRamsey/Hoffman.lean)
-uses coordinates over the field of five elements.
-[Alternate.lean](ZarRamsey/Alternate.lean) uses the triples of a
-seven-element set. In each array a degree-seven row misses two rows
-that already meet. They would have to meet again in its one new column.
-The invariant `Fifty.allTops` separates the two examples even if one
-of them is transposed.
-
-The classification of *all* extremisers uses two external results as
-explicit hypotheses of [Fifty.classification](ZarRamsey/FiftyIso.lean).
-
-1. `¬ContainsPlane 7 2` is [Pierce’s theorem](https://doi.org/10.1090/S0002-9939-1953-0058985-2).
-   [SubplaneIn.lean](ZarRamsey/SubplaneIn.lean) shows why this rules
-   out every completion. [FiftyRows.lean](ZarRamsey/FiftyRows.lean)
-   excludes components of size five in the graph of missing pairs.
-   [FiftyGraph.lean](ZarRamsey/FiftyGraph.lean) recovers a 7-regular
-   graph of diameter two on 50 vertices with an independent set of size 15.
-2. [Fifty.MooreLabelling](ZarRamsey/FiftyLabels.lean) states the
-   consequence of [Hoffman and Singleton](https://doi.org/10.1147/rd.45.0497)
-   and [the stabiliser and orbit description](https://aeb.win.tue.nl/drg/graphs/Hoffman-Singleton.html)
-   used in the paper. The graph with its specified independent set has
-   a common model on 35 triples and 15 further labels. The group preserving
-   that set acts transitively on the seven letters.
-
-[Johnson.lean](ZarRamsey/Johnson.lean) proves the partition theorem for
-the Johnson graph J(7,3) independently of either input. It identifies the
-possible missing tops and proves that they determine the partition.
-[FiftyIso.lean](ZarRamsey/FiftyIso.lean) recovers all remaining marks and
-the row and column permutations. The final orbit count of labelled arrays
-in Appendix A is a separate calculation in the paper.
-
-Run `python3 scripts/check50.py` for an independent check. It constructs both
-examples, reproduces the two Lean bit tables, tests both orientations and
-enumerates the eight edge partitions using all 140 four-cliques. This
-enumeration starts with the Johnson graph. It does not search over all
-zero–one matrices.
-
-<details>
-<summary>Proof choices and scope</summary>
-
-* For the subplane case of Theorem 5, [Unique.lean](ZarRamsey/Unique.lean)
-  allows every competing plane that preserves the original marks. Extremality
-  forces equality on all old cells. Counting the remaining marks gives the
-  plane bound on the new block, which forces all its degrees to equal s+1.
-  Uniqueness then holds up to relabelling the new points and lines.
-* [Hall.lean](ZarRamsey/Hall.lean) constructs a plane of square order using
-  scalar maps and maps satisfying an irreducible quadratic. The explicit seven
-  points and lines in [Fano.lean](ZarRamsey/Fano.lean) give the odd-square
-  lower bound without assuming an external existence theorem.
-* [NoFano.lean](ZarRamsey/NoFano.lean) proves that in a coordinate
-  plane the Fano configuration forces 2 = 0 in the field. Put the three
-  diagonal points on the line at infinity. Each pairing of the four
-  remaining points is parallel. After normalising the four vectors to
-  have last coordinate one, the fourth is the sum of the first three.
-  Thus 1 = 3. The upper bound of 20 incidences holds over any field of
-  characteristic other than two. The matching construction in Lean
-  assumes the field is finite.
-* The earlier subplane Ramsey estimate in [Growth.lean](ZarRamsey/Growth.lean) uses an integer witness. For every q ≥ 128,
-  Lean gives s with 2(s+1)³ ≤ q < 2(s+2)³ and the bound q²+q−s²−s.
-  This locates s within two of the cube root of q/2.
-
-</details>
-
-<details>
-<summary>A local obstruction at order six</summary>
-
-The [supplement](paper/order-six.pdf) rules out 224 marks at side 36.
-[SixDegrees.lean](ZarRamsey/SixDegrees.lean) treats the hypothetical
-degree pattern separately from the higher orders. The matching check uses
-kernel reduction. The resulting `upper36` has the statement `Upper 36 223`.
-Run `python3 scripts/check36.py` to reproduce the local table and the separate
-check using all 6,240 labelled one-factorisations. The latter is an
-additional Python check.
-
-</details>
 
 ## Computational checks
 

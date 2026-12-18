@@ -32,52 +32,29 @@ $$
 
 ### Counting pairs of heavy rows
 
-Let $x_j$ count marks in column $j$ belonging to heavy rows, and put $b_j=1$ for light columns and 0 otherwise. Then
-$$
-\sum_j x_j(x_j-1)\le h(h-1),
-$$
-because each ordered pair of distinct heavy rows occurs together in at most one column.
+Transpose if necessary so that $h\ge k$. Both are positive since $402>7\cdot53$.
 
-To use (1), consider $2x_j-b_j$. Its square is
-$4x_j(x_j-1)+4x_j(1-b_j)+b_j$, so the middle terms sum to $4X$. Cauchy–Schwarz gives
+Choose any $m$ heavy rows and let $x_j$ count their marks in column $j$. Each ordered pair of distinct rows occurs together in at most one column. Since $x(x-1)=10x-30+(5-x)(6-x)$, we have
 $$
-(2H-53+k)^2\le 53\sum_j(2x_j-b_j)^2
-\le 53\bigl(4h(h-1)+4X+53-k\bigr).
+m(m-1)\ge\sum_j x_j(x_j-1)
+\ge 80m-30\cdot53,
 $$
-Add the transposed inequality and apply (1). We get
+where the remainder $(5-x)(6-x)$ is nonnegative for integer $x$. Taking $m=36$ would give $1260\ge1290$, so $h\le35$.
+
+Now take all $h$ heavy rows and keep the remainder in each heavy column. By (1),
 $$
-(2H-53+k)^2+(2K-53+h)^2
-\le 53\bigl(4(h^2+k^2)+35(h+k)-1382\bigr). \tag{2}
+S=\sum_{j\text{ heavy}}(5-x_j)=5k-X\ge186-5h=:D>0.
+$$
+By Cauchy–Schwarz the remainders in these columns sum to at least $S+S^2/k\ge D+D^2/h$. Thus
+$$
+h(h-1)\ge 10H-30\cdot53+D+D^2/h.
 $$
 
-Heavy rows contain at least eight marks each, and light rows contain at most seven each. Hence
+Put $u=h-31$. The heavy rows contain at least $8h$ marks and the light rows at most $7(53-h)$, so $H\ge\max(8h,7h+31)=8h+\max(0,-u)$. Substituting and expanding gives
 $$
-H\ge M(h),\quad K\ge M(k),\qquad M(t)=\max(8t,7t+31).
+0\ge 22+3\max(0,u)+7\max(0,-u)+\left(\frac{36}{h}-1\right)u^2.
 $$
-Both expressions being squared on the left of (2) are positive even with these lower bounds, since $2\cdot31-53=9$.
-
-### The contradiction
-
-Let $D$ be the left side of (2) with $H,K$ replaced by $M(h),M(k)$, minus the right side. We need $D\le0$. In fact **$D\ge124$**, with equality at $h=k=31$.
-
-Here is a direct check. Write $s=h-31$, $t=k-31$, so $-31\le s,t\le22$. Put $f(u)=\max(14u,16u)$. The terms being squared are now $474+f(s)+t$ and $474+f(t)+s$. Expanding gives
-$$
-D=124+g(s)+g(t)+2t f(s)+2s f(t),\qquad
-g(u)=
-\begin{cases}
-45u^2+1117u & u\ge0,\\
--15u^2-779u & u<0.
-\end{cases}
-$$
-For $st\ge0$ all terms after 124 are nonnegative, since $g(-x)=x(779-15x)\ge0$ for $0\le x\le31$. For opposite signs write $s=-x,t=y$ by symmetry, with $0\le x\le31$ and $y\ge0$. Since $779x\ge25x^2$ and $1117y\ge36xy$,
-$$
-\begin{aligned}
-D-124&=779x-15x^2+1117y+45y^2-60xy\\
-&\ge 10x^2-24xy+45y^2\\
-&=(3x-4y)^2+x^2+29y^2\ge0.
-\end{aligned}
-$$
-This contradicts (2), proving the upper bound without a computer search.
+The right side is at least 22, a contradiction.
 
 ## Sharpness for a single colour
 
@@ -89,4 +66,4 @@ $$
 $$
 ones, as required.
 
-The accompanying script [check53.py](../scripts/check53.py) verifies the inequality for all 2,916 integer pairs $(h,k)$ directly and constructs and checks this 401-cell example.
+The accompanying script [check53.py](../scripts/check53.py) checks the upper-bound calculation for every possible heavy row count and constructs and verifies the 401-cell example.

@@ -1,3 +1,3 @@
-Minimum gap and corresponding h, k (124, 31, 31)
+Minimum gap of 22 at h = 31 for 1 to 35 heavy rows.
 Verified a rectangle-free set of 401 cells.
 Seven colours cover at most 2807 of 2809 cells.

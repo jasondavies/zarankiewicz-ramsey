@@ -1,18 +1,19 @@
 """Independent integer checks for paper/proof53.md. Run with python3 scripts/check53.py."""
 
+from fractions import Fraction
 from itertools import combinations, product
 
 
-def gap(h, k):
-    # Lower bound the number of marks in heavy rows and columns.
+def gap(h):
     rows = max(8 * h, 402 - 7 * (53 - h))
-    cols = max(8 * k, 402 - 7 * (53 - k))
-    left = (2 * rows - (53 - k)) ** 2 + (2 * cols - (53 - h)) ** 2
-    # Add the two overlap bounds before applying Cauchy–Schwarz.
-    twice_overlap = 52 * (h + k) - 6 * (7 * (h + k) + 62)
-    right = 53 * (4 * h * (h - 1) + 4 * k * (k - 1)
-                  + 4 * twice_overlap + (53 - h) + (53 - k))
-    return left - right
+    # Subtract the overlap bound from 5k. The terms in k cancel.
+    deficit = 6 * (402 - 7 * 53) - 5 * h
+    assert deficit > 0
+    pairs = 10 * rows - 30 * 53 + deficit + Fraction(deficit**2, h)
+    excess = pairs - h * (h - 1)
+    u = h - 31
+    assert excess == 22 + 3 * max(0, u) + 7 * max(0, -u) + (Fraction(36, h) - 1) * u**2
+    return excess
 
 
 def example():
@@ -28,9 +29,10 @@ def example():
 
 
 if __name__ == '__main__':
-    minimum = min((gap(h, k), h, k) for h, k in product(range(54), repeat=2))
-    assert minimum == (124, 31, 31)
-    print('Minimum gap and corresponding h, k', minimum)
+    assert 36 * 35 < 10 * 8 * 36 - 30 * 53
+    minimum, h = min((gap(h), h) for h in range(1, 36))
+    assert (minimum, h) == (22, 31)
+    print(f'Minimum gap of {minimum} at h = {h} for 1 to 35 heavy rows.')
     rows = example()
     assert sum(map(len, rows)) == 401
     assert all(len(a & b) <= 1 for a, b in combinations(rows, 2))

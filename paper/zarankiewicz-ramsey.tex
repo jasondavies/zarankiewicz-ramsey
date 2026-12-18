@@ -4,7 +4,7 @@
 \usepackage{lmodern,amsmath,amssymb,microtype,booktabs,graphicx}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage[margin=26mm]{geometry}
-\usepackage[hidelinks,pdfauthor={Jason Davies},pdftitle={Zarankiewicz numbers near projective planes and bipartite Ramsey bounds}]{hyperref}
+\usepackage[hidelinks,pdfauthor={Jason Davies},pdftitle={Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for C₄}]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \renewcommand{\arraystretch}{1.12}
@@ -12,7 +12,7 @@
 \allowdisplaybreaks[1]
 \raggedbottom
 \newcommand{\gap}{\Delta}
-\title{Zarankiewicz numbers near projective planes\\[3pt] and bipartite Ramsey bounds}
+\title{Zarankiewicz numbers near projective planes\\[3pt] and bipartite Ramsey bounds for \boldmath$C_4$}
 \author{Jason Davies\thanks{\href{mailto:jason@jasondavies.com}{\nolinkurl{jason@jasondavies.com}}}}
 \date{}
 \makeatletter
@@ -43,25 +43,22 @@ For every integer $q\ge7$ we obtain the bipartite Ramsey bound
 \[
  b_q(2)\le q^2+q-\left\lfloor q^{2/3}-\tfrac13q^{1/3}\right\rfloor .
 \]
-The leading coefficient of the saving is optimal for the argument
-that bounds the size of each colour class separately.
+The leading coefficient of the saving is optimal for the colour-class test $qz(n)<n^2$.
 \end{abstract}
 
 \section{The deletion problem}
-Write $z(m,n)=z(m,n;2,2)$ for the maximum number of marks in an
-$m\times n$ array with no marked rectangle, equivalently the maximum
-size of a $C_4$-free subgraph of $K_{m,n}$. Put $z(n)=z(n,n)$.
+Write $z(n)=z(n,n;2,2)$ for the maximum number of marks in a rectangle-free
+$n\times n$ array, equivalently the maximum size of a $C_4$-free subgraph of $K_{n,n}$.
 
-A projective plane of order $q$ has $N=q^2+q+1$ points and as many
-lines. Each line has $q+1$ points, each point lies on $q+1$ lines and
-each pair of points determines one line. Its incidence matrix attains
-$z(N)=(q+1)N$ \cite[Theorem~3.1]{DHS}. Deleting $b$ points and $c$
-lines with $e$ mutual incidences leaves $(q+1)(N-b-c)+e$ marks.
-When is this optimal, and can we recover the plane?
+A projective plane of order $q$ has $N=q^2+q+1$ points and as many lines, with $q+1$
+incidences per point or line. Two points determine one line, so its incidence
+matrix is rectangle-free. It attains $z(N)=(q+1)N$ \cite[Theorem~3.1]{DHS}.
+Deleting $r$ points and $r$ lines with $e$ mutual incidences leaves
+$(q+1)(N-2r)+e$ marks. When is this optimal, and can we recover the plane?
 
-For $b=c=r$, Dybizbański, Dzido and Radziszowski
-\cite[Theorems 2--4]{DDR} proved the deletion formula for
-$r=1,2,3$ and prime powers $q$. Their Conjecture~5 asks for $r=4$.
+For prime powers $q$, Dybizbański, Dzido and Radziszowski
+\cite[Theorems 2--4]{DDR} proved optimality with $e=z(r)$ for
+$r=1,2,3$. Their Conjecture~5 asks for $r=4$.
 
 \textbf{Theorem 1.}
 \emph{Let $q$ be an integer and $N=q^2+q+1$. In each range below,}
@@ -85,15 +82,17 @@ holds for $r=4,5,6$ and $U_7(q)-1\le z(N-7)\le U_7(q)$. The upper
 value for $r=7$ is attained if some such plane contains a Fano subplane.
 This includes powers of two and squares of odd prime powers.}
 
-The values $z(r)$ are classical \cite[Table~1]{DDR}. At $q=7$ we obtain
+The values $z(r)$ are classical \cite[Table~1]{DDR}. For $q=7$ we obtain
+(see Section~\ref{sevenproof} for $z(50)$)
 \[
  z(53)=401,\quad z(52)=388,\quad z(51)=376,\quad z(50)=365.
 \]
 
-Seven rectangle-free classes cover at most $7\cdot401=2807$ of the
-$2809$ cells at side $53$. Theorem~4 treats growing deletion sizes,
-giving Corollary~6. Theorem~5 recovers the plane for four deletions
-and deleted subplanes. Appendix~\ref{fifty} explains the exception at side $50$.
+Seven rectangle-free classes cover at most $7\cdot401=2807$ of the $2809$ cells at side $53$.
+
+We count how often rows with at least $q+1$ marks meet other rows and how often
+they meet one another. These counts yield the Ramsey bound (Theorem~4 and
+Corollary~6) and help recover the plane at equality (Theorem~5).
 
 \section{Two counts and an equality test}\label{counts}
 A row and a column are incident if their cell is marked. Two rows
@@ -143,14 +142,14 @@ $m=(q-1)^2$ and $j=q-2$ makes the right side too large by
 $(r-3)(q-1)(q-2)$.
 
 \textit{Keeping the remainder.}
-Put $R=q+1-r$. Choose an integer $s\ge1$ such that $0\le L=R+s\le \gamma$.
-Write $u=h-a$, $D=sh-(q-1)u$. By \eqref{overlap},
+Put $R=q+1-r$ and choose an integer $s\ge1$ with $0\le L=R+s\le\gamma$.
+Taking $j=L$ in \eqref{integer} gives a positive total remainder on heavy columns
+whenever their average $X/k$ falls below $L$. Write $u=h-a$, $D=sh-(q-1)u$. By \eqref{overlap},
 \[
  S=\sum_{j\ {\rm heavy}}(L-x_j)=Lk-X\ge D+(\gamma-L)(h-k).
 \]
-If $D\ge0$, take $j=L$ in \eqref{integer} and keep the heavy-column
-remainders. Their sum is at least $S+S^2/k\ge D+D^2/h$ by
-Cauchy--Schwarz. Thus
+For $D\ge0$ these remainders sum to at least $S+S^2/k\ge D+D^2/h$
+by Cauchy--Schwarz. Thus
 \[
  0\ge2LH-nL(L+1)+D+D^2/h-h(h-1).
 \]
@@ -205,8 +204,12 @@ We use $z(3)=6$, $z(2)=3$ for $q=2$ and $z(15)=61$, $z(14)=56$
 for $q=4$, $r=6,7$ \cite[Table~1]{DDR}. Lean checks these cases independently.
 
 \textit{Four deletions.}
-For $q\ge3$, $w=9$ and $s=1$ give $a=(q-1)(q-2)$, $L=C=q-2$
-and $B=0$. Lemma~2 gives the bound and the degrees at equality.
+For $q\ge3$, take $w=9$ and $s=1$. Then $a=(q-1)(q-2)$, $L=C=q-2$
+and $B=0$. Since $D=(q-2)((q-1)^2-h)>0$, \eqref{certificate} gives
+\[
+ 0\ge(q-2)|u|+\left(\frac{(q-1)^2}{h}-1\right)u^2.
+\]
+Thus $u=0$. Lemma~2 gives exactly $qn+a=U_4(q)$ marks and the degrees at equality.
 
 \textit{Five to seven deletions.}
 Take $w=z(r)+1$. For $u\le0$ use \eqref{certificate}
@@ -224,8 +227,7 @@ $r$ & $a$ & $L$ & $B$ & $2L-C$ & $j$ & Excess\\
 \bottomrule
 \end{tabular}
 \end{center}
-Thus $1\le u\le v=2q-5$. Now choose $b$ in heavy columns and a
-possibly different $L$ in light columns. By \eqref{integer},
+Thus $1\le u\le v=2q-5$. Using \eqref{integer} with $b$ in heavy columns and $L$ in light columns gives
 \[
  h(h-1)\ge2bX-kb(b+1)+2L(H-X)-(n-k)L(L+1).
 \]
@@ -399,10 +401,12 @@ side $r$ give $e^2/r-e\le r(r-1)$ by counting ordered pairs.
 On each side there are then $(q-s)(q-s^2)$ vertices of degree $q+1$
 and the rest have degree $q$, with block degrees as in \eqref{blockdegrees}.}
 
-The proof retains the squared deviations in both ordered-pair counts.
-A heavy row meeting unusually many heavy columns must meet columns of
-degree below $q$. The deviations in those columns can therefore be used
-to control the row count, and conversely.
+We first bound how far the heavy row and column counts can lie from
+$a=(q-s)(q-s^2)$. We then expand both pair counts about the degrees
+suggested by deleting a subplane. The key observation is that a heavy
+row meeting too many heavy columns must meet columns of degree below $q$.
+We use these columns to control row deviations and vice versa, forcing
+all deviations to vanish.
 
 \emph{Proof.} \textit{Degrees and overlap.}
 Set $n=N-r$, $R=q+1-r$ and
@@ -597,11 +601,10 @@ It preserves the old row and column labels and may add marks in old
 cells. Uniqueness allows relabelling the new points and lines.
 
 \subsection{A completion criterion}\label{criterion}
-Suppose we have $N-r$ rows and as many columns, with $0\le r\le q+1$.
-Assume all degrees are $q+1$ or $q$. Call the corresponding vertices
+Let $q\ge2$ and $0\le r\le q+1$. Let $M$ be a rectangle-free square of
+side $N-r$ with every degree equal to $q+1$ or $q$. Call the corresponding vertices
 \emph{full} or \emph{ordinary}. For each ordinary row $i$, let $C_i$
-consist of $i$ and all rows missing it. Write $M$ for the incidence
-matrix of the array and $W=J+qI-MM^{\mathsf T}$, where $J$ is the
+consist of $i$ and all rows missing it. Put $W=J+qI-MM^{\mathsf T}$, where $J$ is the
 all-ones matrix. The $i$th row of $W$ is the indicator of $C_i$.
 
 \textbf{Criterion.}
@@ -637,7 +640,11 @@ These new columns are forced, since each ordinary row needs exactly
 one new column and must meet every row it missed on that column.
 
 It remains to add the missing rows. Regard the $N$ columns as points
-and the $N-r$ completed rows as lines on them.
+and the $N-r$ completed rows as lines on them. For $q\ge15$, Metsch's
+theorem \cite[Result~3.9]{DHS} embeds any family of at least $q^2+2$
+lines of size $q+1$ on $N$ points in a plane of order $q$ if each pair
+of lines meets at most once. Here every pair meets exactly once, which
+lets us restore the lines uniquely for all $q\ge2$ with as few as $q^2$ lines.
 
 \textit{Restoring lines.}
 At most $q+1$ lines pass through each point, since each covers $q$
@@ -708,7 +715,7 @@ Suppose $q\ge3$. Section~\ref{small} gives only full and ordinary
 degrees. A full row meets
 $q(q+1-r)+(q-1)r=n-1$ other rows, and likewise for full columns.
 An ordinary row meets $q-2$ or $q-1$ full columns. In particular the
-first two conditions hold, and $b=4\le q+1$.
+first two conditions hold, and $r=4\le q+1$.
 
 Every $C_i$ has size at most $q-1$, since $i$ meets at least
 $q(q-2)+(q-1)2=q^2-2$ other rows. Suppose $i,j$ are distinct ordinary
@@ -735,11 +742,11 @@ This gives exactly the construction of Section~\ref{geometry}.
 
 \textit{Subplanes.}
 The upper bounds are Theorems~1 and~4, and deleting a subplane
-recovers $r(s+1)$ incidences. Suppose $E$ is attained. For $s\ge3$
+recovers $r(s+1)$ incidences. Now suppose $q\ge8$ and $E$ is attained. For $s\ge3$
 we have the degrees in \eqref{blockdegrees}. We prove the same
 statement for $s=2$ and $q\ge7$ in Section~\ref{sevenproof}.
 
-Here $b=r\le q+1$. As for four deletions, conditions 1 and 2 follow
+Here $r\le q+1$. As for four deletions, conditions 1 and 2 follow
 from the degrees. Every ordinary row meets $q-s^2$ full columns and
 $s^2$ ordinary columns. Thus it meets $q(q-s^2)+(q-1)s^2=q^2-s^2$
 other rows, giving $|C_i|=q-s$. Each full column meets $C_i$ once.

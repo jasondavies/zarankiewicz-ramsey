@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds"
+  name: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for C₄"
   description: >-
     For every prime power q, a square of side q²+q−3 contains at most q³+2q²−6q+2 marks
     without a rectangle, and this maximum is attained. This answers Conjecture 5 of
@@ -23,7 +23,7 @@ classification:
   msc2020: ["05C35", "05C55", "05B25", "51E15"]
 
 sources:
-  - title: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds"
+  - title: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for C₄"
     authors: ["Jason Davies"]
     type: original-proof
     relationship: other

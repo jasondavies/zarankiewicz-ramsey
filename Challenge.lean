@@ -9,7 +9,7 @@ public import Mathlib.Algebra.Order.Floor.Ring
 @[expose] public section
 
 /-!
-# Zarankiewicz numbers near projective planes and bipartite Ramsey bounds
+# Zarankiewicz numbers near projective planes and bipartite Ramsey bounds for C₄
 
 We count marks in square arrays without a rectangle and then bound the number of
 colours needed to avoid a monochromatic rectangle. The classification of the two
