@@ -1,0 +1,176 @@
+module
+
+public import ZarRamsey.RowSets
+public import ZarRamsey.ForcedLines
+public import ZarRamsey.JoiningLines
+
+@[expose] public section
+
+/-! Restoring rows and identifying their labels in any completion. -/
+open Finset Function
+open scoped Classical
+noncomputable section
+namespace ZarRamsey
+
+variable {α β γ : Type} [Fintype α] [Fintype β] [Fintype γ]
+  {M : α → β → ℤ} {P : γ → β → ℤ} {q b t : ℤ}
+
+/-- A completion on the original column set, with the old row labels retained
+by the embedding f. There is no restriction on initially empty cells. -/
+structure CompletesRows (q : ℤ) (M : α → β → ℤ) (P : γ → β → ℤ) (f : α ↪ γ) : Prop where
+  plane : Plane q P univ univ
+  keeps : ∀ i x, M i x = 1 → P (f i) x = 1
+
+namespace OneSide
+variable {T : Finset (Finset β)}
+
+def entry (T : Finset (Finset β)) (L : T) (x : β) : ℤ := if x ∈ L.val then 1 else 0
+
+omit [Fintype β] in
+@[simp] theorem marked (L : T) (x : β) : entry T L x = 1 ↔ x ∈ L.val := by
+  simp [entry]
+
+theorem Core.plane (p : Core q 0 T) : Plane q (entry T) univ univ := by
+  refine ⟨⟨?_,?_⟩,?_,?_,?_,?_⟩
+  · intro i x; unfold entry; split <;> simp
+  · intro L K x y ne a b c d
+    simp only [marked] at a b c d
+    exact card_le_one.mp (p.linear L.property K.property (fun e => ne (Subtype.ext e)))
+      x (mem_inter.mpr ⟨a,b⟩) y (mem_inter.mpr ⟨c,d⟩)
+  · simpa using p.lines
+  · rw [card_univ]; exact p.points
+  · intro L _
+    simp [deg,entry,p.length _ L.property]
+  · intro x _
+    change (∑ L ∈ T.attach, if x ∈ L.val then (1 : ℤ) else 0) = q+1
+    rw [sum_attach T (fun L => if x ∈ L then (1 : ℤ) else 0),sum_boole]
+    exact p.full rfl x
+
+/-- A family R of full rows, together with shorter rows that must be restored.
+The bound on pairs ensures that distinct labels give distinct lines. -/
+structure Retained (q r : ℤ) (M : α → β → ℤ) (R : Finset α) : Prop where
+  free : Free M
+  core : Core q r (R.image (marks M))
+  enough : ∀ i, 1 < (marks M i).card
+  few : ∀ i, i ∉ R → r < ((marks M i).card : ℤ)
+  separated : ∀ i j, i ≠ j → q+2 < ((marks M i).card : ℤ)+(marks M j).card
+
+namespace Retained
+omit [Fintype α]
+variable {r : ℤ} {R : Finset α} (g : Retained q r M R)
+include g
+
+/-- Each pair of points in a discarded row has its join among the added lines.
+The de Bruijn–Erdős inequality puts the whole row on one of them. -/
+theorem restore (p : Core q 0 T) (s : R.image (marks M) ⊆ T) (i : α) :
+    ∃ L ∈ T, marks M i ⊆ L := by
+  by_cases hi : i ∈ R
+  · exact ⟨_,s (mem_image_of_mem (marks M) hi),Subset.rfl⟩
+  have few : (T \ R.image (marks M)).card < (marks M i).card := by
+    rw [card_sdiff_of_subset s]
+    have := card_le_card s; have := g.core.lines; have := p.lines; have := g.few i hi
+    omega
+  have lin : Linear (T \ R.image (marks M)) :=
+    fun _ h _ k => p.linear (mem_sdiff.mp h).1 (mem_sdiff.mp k).1
+  have join (x) (a : x ∈ marks M i) (y) (b : y ∈ marks M i) (ne : x ≠ y) :
+      ∃ L ∈ T \ R.image (marks M), x ∈ L ∧ y ∈ L := by
+    obtain ⟨L,hl,c,d⟩ := p.joined rfl ne
+    refine ⟨L,mem_sdiff.mpr ⟨hl,?_⟩,c,d⟩
+    intro h
+    obtain ⟨j,hj,rfl⟩ := mem_image.mp h
+    have u := overlap g.free (show i ≠ j by rintro rfl; contradiction)
+    exact ne (card_le_one.mp u x (mem_inter.mpr ⟨a,c⟩) y (mem_inter.mpr ⟨b,d⟩))
+  obtain ⟨L,h,v⟩ := collinear lin (g.enough i) few join
+  exact ⟨L,(mem_sdiff.mp h).1,v⟩
+
+theorem separate (p : Core q 0 T) (f : α → T) (s : ∀ i, marks M i ⊆ (f i).val) :
+    Injective f := by
+  intro i j e
+  by_contra ne
+  have u : marks M i ∪ marks M j ⊆ (f j).val := union_subset (e ▸ s i) (s j)
+  have size := card_le_card u
+  have := p.length _ (f j).property
+  have := card_union_add_card_inter (marks M i) (marks M j)
+  have := overlap g.free ne
+  have := g.separated i j ne
+  omega
+
+theorem embed (p : Core q 0 T) (s : R.image (marks M) ⊆ T) :
+    ∃ f : α ↪ T, CompletesRows q M (entry T) f := by
+  have h (i) : ∃ L : T, marks M i ⊆ L.val := by
+    obtain ⟨L,hL,a⟩ := g.restore p s i
+    exact ⟨⟨L,hL⟩,a⟩
+  choose f hf using h
+  exact ⟨⟨f,g.separate p f hf⟩,p.plane,fun i x e =>
+    (marked (f i) x).mpr (hf i (mem_filter.mpr ⟨mem_univ _,e⟩))⟩
+
+/-- In any completion the long rows already had all their marks. -/
+theorem other {j : α ↪ γ} (c : CompletesRows q M P j) :
+    Core q 0 (univ.image (marks P)) ∧ R.image (marks M) ⊆ univ.image (marks P) := by
+  have len (u : γ) : ((marks P u).card : ℤ) = q+1 :=
+    (marksSize c.plane.free u).trans (c.plane.row u (mem_univ _))
+  have inj := distinct c.plane.free univ (fun u _ => by have := len u; have := g.core.order; omega)
+  refine ⟨⟨g.core.order,g.core.points,?_,?_,linesLinear c.plane.free univ⟩,?_⟩
+  · rw [card_image_of_injOn inj,c.plane.rows,sub_zero]
+  · intro L hl
+    obtain ⟨u,_,rfl⟩ := mem_image.mp hl
+    exact len u
+  · intro L hl
+    have sz := g.core.length _ hl
+    obtain ⟨i,_,rfl⟩ := mem_image.mp hl
+    have sub : marks M i ⊆ marks P (j i) := fun x hx =>
+      mem_filter.mpr ⟨mem_univ _,c.keeps i x (mem_filter.mp hx).2⟩
+    rw [eq_of_subset_of_card_le sub (by have := len (j i); omega)]
+    exact mem_image_of_mem _ (mem_univ _)
+
+theorem relabel {i : α ↪ T} {j : α ↪ γ}
+    (p : Core q 0 T) (e : CompletesRows q M (entry T) i)
+    (c : CompletesRows q M P j) (eq : univ.image (marks P) = T) :
+    ∃! σ : γ ≃ T, (∀ u, σ (j u) = i u) ∧ ∀ v x, P v x = entry T (σ v) x := by
+  let f (v : γ) : T := ⟨marks P v,eq ▸ mem_image_of_mem (marks P) (mem_univ v)⟩
+  have inj : Injective f := by
+    intro u v h
+    apply distinct c.plane.free univ _ (mem_univ u) (mem_univ v) (congrArg Subtype.val h)
+    intro w hw
+    have a := marksSize c.plane.free w
+    rw [c.plane.row _ hw] at a
+    have := g.core.order; omega
+  have bij := (Fintype.bijective_iff_injective_and_card f).mpr
+    ⟨inj,by
+      rw [Fintype.card_coe]
+      have a := c.plane.rows
+      rw [card_univ] at a
+      have := p.lines; omega⟩
+  refine ⟨Equiv.ofBijective f bij,⟨?_,?_⟩,?_⟩
+  · intro u
+    apply Subtype.ext
+    apply p.linear.identify (f (j u)).property (i u).property (g.enough u)
+    · intro x hx
+      exact mem_filter.mpr ⟨mem_univ _,c.keeps u x (mem_filter.mp hx).2⟩
+    · intro x hx
+      exact (marked _ _).mp (e.keeps u x (mem_filter.mp hx).2)
+  · intro v x
+    change P v x = if x ∈ marks P v then 1 else 0
+    rcases c.plane.free.bit v x with h|h <;> simp [marks,h]
+  · rintro σ ⟨_,a⟩
+    ext v x
+    change x ∈ (σ v).val ↔ x ∈ marks P v
+    simp only [marks,mem_filter,mem_univ,true_and,a,marked]
+
+theorem complete (unique : ∃! T, Core q 0 T ∧ R.image (marks M) ⊆ T) :
+    ∃ (T : Finset (Finset β)) (i : α ↪ T), CompletesRows q M (entry T) i ∧
+      ∀ {γ : Type} [Fintype γ] (P : γ → β → ℤ) (j : α ↪ γ), CompletesRows q M P j →
+        ∃! σ : γ ≃ T, (∀ u, σ (j u) = i u) ∧ ∀ v x, P v x = entry T (σ v) x := by
+  obtain ⟨T,⟨p,s⟩,uniq⟩ := unique
+  obtain ⟨i,e⟩ := g.embed p s
+  exact ⟨T,i,e,fun _ _ c => g.relabel p e c (uniq _ (g.other c))⟩
+
+end Retained
+
+end OneSide
+
+/-- Existence in the same incidence-matrix sense as the other plane results. -/
+def HasPlane (q : ℤ) : Prop :=
+  ∃ (α β : Type) (M : α → β → ℤ) (A : Finset α) (B : Finset β), Plane q M A B
+
+end ZarRamsey

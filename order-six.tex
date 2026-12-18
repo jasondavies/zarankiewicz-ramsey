@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks,pdftitle={A local obstruction at order six}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A local obstruction at order six}
+\end{center}
+\textbf{Proposition.} \emph{A rectangle-free $36\times36$ array has at
+most $223$ marks. Thus $z(36,36;2,2)\le223$.}
+
+\emph{Proof.} Suppose there are $224$ marks, discarding any excess. We
+use the fact that no two rows share two marked columns to determine
+all degrees. An enumeration of perfect matchings then gives a contradiction.
+
+\textbf{Degrees.}
+Call a row or column heavy if it has at least seven marks, and light
+otherwise. Write $h=8+u$ and $k=8+v$ for the numbers of heavy rows and
+columns. Transpose so $h\ge k$. Both are positive. Let $7h+P$ and
+$7k+Q$ be their respective numbers of marks, with $X$ counted in both.
+In column $j$ write $d_j$ for the degree and $x_j$ for the number of marks
+in heavy rows. In light columns put $\delta_j=6-d_j$, so
+$\sum_{\rm light}\delta_j=v+Q$.
+
+A heavy row meets at most $35$ other rows. Consequently
+\[
+ 35h\ge\sum_j x_j(d_j-1)\ge5(7h+P)+X-\sum_{\rm light}x_j\delta_j.
+\]
+Thus $X\le\sum_{\rm light} x_j\delta_j-5P$. Using $x_j\le5$ when
+$\delta_j>0$ and adding the transpose gives $2X\le5(u+v)$.
+
+Each ordered pair of heavy rows occurs in at most one column. Use
+\[
+ x(x-1)=2Lx-L(L+1)+(L-x)(L-x+1)
+\]
+in light columns, and use $b$ in place of $L$ in heavy columns.
+The remainder is nonnegative for integer arguments. If $h\ge17$,
+taking just $17$ heavy rows and $L=b=3$ would give
+$17\cdot16\ge6\cdot7\cdot17-12\cdot36=282$. Taking $L=3$, $b=2$ on
+all heavy rows gives
+\[
+ h(h-1)\ge42h-2X-432+6k\ge37h-352+k,
+\]
+which excludes $h=16$. Hence $u\le7$ and $-u\le v\le u$.
+
+Keep the light remainders. For the three choices below one has
+\[
+ (L-x)(L-x+1)+(c-2(L-b)x)\delta\ge0
+ \qquad(0\le x\le6,\quad 0\le\delta\le6-x)
+\]
+for integers $x,\delta$, as is seen by taking $\delta=0,6-x$.
+Using the first bound on $X$ in the pair count gives
+\[
+ 0\ge 2L(7h+P)+10(L-b)P-c(v+Q)
+      -kb(b+1)-(36-k)L(L+1)-h(h-1).
+\]
+The right side simplifies as follows.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$b$ & $L$ & $c$ & Expression\\
+\midrule
+0 & 2 & 15 & $A=13u-u^2-9v+24P-15Q$\\
+1 & 2 & 7  & $B=13u-u^2-3v-16+14P-7Q$\\
+0 & 1 & 6  & $D=-u-u^2-4v+12P-6Q$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write primes for the transposed expressions, interchanging
+$(u,P)$ with $(v,Q)$. If $u>0$, drop nonnegative multiples of $P,Q$
+from the following sums to obtain a contradiction in each case.
+\[
+\begin{array}{rll}
+v\le0 & 4A+5D' &\ge 4u(8-u)-v(41+5v)>0,\\
+0<v\le u\le3 & A+A' &\ge u(4-u)+v(4-v)>0,\\
+v>0,\ 4\le u\le7 & 2B+B' &\ge u(23-2u)+v(7-v)-48>0.
+\end{array}
+\]
+\newpage
+Thus $u=v=0$. Since $A+A'=9(P+Q)$, we also have $P=Q=0$.
+There are eight heavy rows of degree seven and 28 light rows of
+degree six, and similarly for columns. The heavy rows and columns have
+$X=0$ common marks. In the 28 light columns the $x_j$ sum to $56$, and
+$\sum_j x_j(x_j-1)\le56$. Hence all these $x_j$ equal two. By
+transposition each light row meets two heavy columns.
+
+\textbf{Perfect matchings.}
+Identify the eight heavy columns with the vertices of $K_8$.
+Each light row specifies an edge, and no two specify the same edge.
+Thus the 28 light rows are precisely the edges. A light column contains
+four light rows. The four edges are disjoint, since otherwise that
+column and a heavy column would meet twice. They form a perfect matching.
+
+The 28 resulting matchings meet pairwise in at most one edge. For each
+heavy row the seven matchings on it are disjoint and hence partition
+$E(K_8)$. Two heavy rows lie together on exactly one light column, by
+the degree count. Their two partitions therefore have one matching
+in common.
+
+Fix a light column and label its matching $F=\{01,23,45,67\}$. The row
+$01$ lies on three other light columns. Their matchings meet $F$ and
+each other precisely in $01$. Call this family of three matchings $T$.
+
+Consider the two heavy rows on $F$. In each of their partitions remove
+$F$. The six remaining matchings partition $E(K_8)\setminus F$ and
+each meets every member of $T$ in at most one edge. Indeed each is
+disjoint from $F$ and so cannot itself belong to $T$. Moreover any
+matching in one partition meets any matching in the other in at most
+one edge, since the two heavy rows share only the original column.
+
+\textbf{Finite check.}
+Of the $105=7\cdot5\cdot3$ perfect matchings of $K_8$, eight meet
+$F$ precisely in $01$. Test the $\binom83$ triples for $T$. Exactly
+eight pass. For each, the same enumeration gives
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Matchings disjoint from $F$ & 60\\
+Of these, matchings meeting each member of $T$ in at most one edge & 42\\
+Partitions of $E(K_8)\setminus F$ into six such matchings & 52\\
+Compatible pairs among the $\binom{52}{2}$ pairs of partitions & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here two partitions are compatible if every matching from the first
+meets every matching from the second in at most one edge.
+The following recursions are exhaustive and introduce no duplicates.
+In any solution exactly one pair contains the chosen vertex, or
+exactly one matching contains the chosen edge.
+\begin{itemize}
+\item To list perfect matchings, pair the least remaining vertex with
+each possible partner and recurse on the remaining vertices.
+\item To list partitions, take the least uncovered edge in lexicographic
+order. Try every allowed matching containing that edge and using only
+uncovered edges. Recurse after removing the four edges of the matching.
+\end{itemize}
+In both cases the empty set contributes the empty solution. The final
+zero contradicts the two required partitions. \hfill$\square$
+
+\textbf{Verification.}
+The Lean theorem \texttt{upper36} verifies the proof, including the
+finite check. Run \texttt{python3 check36.py} to reproduce the table.
+The script also checks all $6\,240$ labelled one-factorisations of $K_8$.
+Only $30$ allow a partner at each factor, with that factor shared and
+the remaining partitions compatible. No two of the $30$ can be partners.
+\end{document}

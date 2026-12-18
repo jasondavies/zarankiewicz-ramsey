@@ -1,0 +1,1088 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,graphicx}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks,pdftitle={Zarankiewicz numbers near projective planes and bipartite Ramsey bounds}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\PG}{\mathrm{PG}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\gap}{\Delta}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{center}
+{\LARGE\bfseries Zarankiewicz numbers near projective planes\\[3pt] and bipartite Ramsey bounds}
+\end{center}
+\begin{abstract}
+Let $z(n)$ be the maximum number of marks in a rectangle-free square of
+side $n$, and put $N=q^2+q+1$. For every prime power $q$ we prove
+$z(N-4)=q^3+2q^2-6q+2$, resolving Conjecture~5 of Dybizbański,
+Dzido and Radziszowski. Every extremiser completes uniquely to a
+projective plane. We also determine $z(N-5)$ and $z(N-6)$
+for $q\ge4$, and characterise equality in a family of bounds obtained
+by deleting subplanes. At $q=7$ there are exactly two extremisers of
+side $50$ up to row and column permutations. Neither completes to a plane.
+For every integer $q\ge7$ we obtain the bipartite Ramsey bound
+\[
+ b_q(2)\le q^2+q-\left\lfloor q^{2/3}-\tfrac13q^{1/3}\right\rfloor .
+\]
+The leading coefficient of the saving is optimal for the argument
+that bounds the size of each colour class separately.
+\end{abstract}
+
+\section{The deletion problem}
+The Zarankiewicz number $z(m,n)=z(m,n;2,2)$ is the maximum number
+of marks in an $m\times n$ array with no four marks at the corners of a
+rectangle, or equivalently the maximum number of edges in a $C_4$-free
+subgraph of $K_{m,n}$. Write $z(n)=z(n,n)$.
+
+A projective plane of order $q$ has $N=q^2+q+1$ points and $N$ lines.
+Each line contains $q+1$ points, each point lies on $q+1$ lines, and
+any two points determine a unique line. Its incidence matrix attains
+$z(N)=(q+1)N$ \cite[Theorem~3.1]{DHS}. Deleting $b$ points and $c$
+lines with $e$ mutual incidences leaves $(q+1)(N-b-c)+e$ marks.
+How many points and lines can we delete while keeping this construction
+optimal? When can the plane be recovered from the remaining array?
+
+For $b=c=r$, Dybizbański, Dzido and Radziszowski
+\cite[Theorems 2--4]{DDR} proved the deletion formula for
+$r=1,2,3$ and prime powers $q$. Their Conjecture~5 asks for $r=4$.
+
+\textbf{Theorem 1.}
+\emph{Let $q$ be an integer and $N=q^2+q+1$. In each range below,}
+\[
+ z(N-r)\le U_r(q):=(q+1)(N-2r)+z(r).
+\]
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$r$ & Range & $z(r)$ & $U_r(q)$\\
+\midrule
+4 & $q\ge2$ & 9  & $q^3+2q^2-6q+2$\\
+5 & $q\ge2$ & 12 & $q^3+2q^2-8q+3$\\
+6 & $q\ge4$ & 16 & $q^3+2q^2-10q+5$\\
+7 & $q\ge4$ & 21 & $q^3+2q^2-12q+8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{In the indicated ranges, if a plane of order $q$ exists, equality
+holds for $r=4,5,6$ and $U_7(q)-1\le z(N-7)\le U_7(q)$. The upper
+value for $r=7$ is attained if some such plane contains a Fano subplane.
+This includes powers of two and squares of odd prime powers.}
+
+The values $z(r)$ are classical \cite[Table~1]{DDR}. At $q=7$ we obtain
+\[
+ z(53)=401,\quad z(52)=388,\quad z(51)=376,\quad z(50)=365.
+\]
+
+For example, seven rectangle-free colour classes cover at most
+$7\cdot401=2807$ cells of a $53\times53$ array, two short of the total.
+Theorem~4 allows the number of deletions to grow with $q$ and yields
+the Ramsey bound in Corollary~6. Theorem~5 recovers the plane for
+four deletions and for deleted subplanes. Section~\ref{sevenproof}
+and Appendix~\ref{fifty} explain the exception at side $50$.
+
+\section{Two counts and an equality test}\label{counts}
+A row and a column are incident if their cell is marked. Two rows
+\emph{meet} if they share a marked column and \emph{miss} otherwise.
+Use the dual terminology for columns.
+
+Take integers $q\ge2$, $r\ge0$, $w$. Let a rectangle-free square of side $n=N-r$ have at least
+\[
+ qn+a=(q+1)(N-2r)+w,\qquad a=n-r(q+1)+w>0
+\]
+marks. Call a row or column \emph{heavy} if its degree is at least
+$q+1$, and \emph{light} otherwise. Let $h,k$ be the numbers of heavy
+rows and columns, $H,K$ their respective totals of marks, and $X$
+the number of marks common to the two totals. Transpose so that
+$h\ge k$. Both are positive and
+\begin{equation}
+ H\ge\max\{(q+1)h,qh+a\},\qquad K\ge\max\{(q+1)k,qk+a\}.
+ \label{totals}
+\end{equation}
+
+\textit{The overlap.}
+Write $d_j$ for the degree of column $j$ and $x_j$ for the number of its
+marks in heavy rows. Each heavy row meets at most $n-1$ other rows,
+so
+\[
+ (n-1)h\ge\sum_j x_j(d_j-1)\ge(q-1)H+X-(q-1)(K-qk-a).
+\]
+Indeed each heavy column contributes at least $x_j$ above the baseline
+$(q-1)x_j$. When $d_j<q$, the shortfall is $x_j(q-d_j)$ with
+$x_j\le q-1$. Their total deficiency is at most $K-qk-a$.
+Adding the transpose cancels $H,K$ and gives
+\begin{equation}
+ X\le \gamma(h+k)-(q-1)a,\qquad \gamma=q-r/2. \label{overlap}
+\end{equation}
+
+\textit{Pairs of heavy rows.}
+Each ordered pair occurs in at most one column. For integers $x,j$,
+\begin{equation}
+ x(x-1)=2jx-j(j+1)+(j-x)(j-x+1)\ge2jx-j(j+1). \label{integer}
+\end{equation}
+We may vary $j$ by column. A common $j\ge0$ on any $m\le h$ heavy rows gives
+\begin{equation}
+ m(m-1)\ge2j(q+1)m-nj(j+1). \label{cut}
+\end{equation}
+In particular $h<(q-1)^2$ for $r\ge4$, $q\ge3$. Otherwise taking
+$m=(q-1)^2$ and $j=q-2$ makes the right side too large by
+$(r-3)(q-1)(q-2)$.
+
+\textit{Keeping the remainder.}
+Put $R=q+1-r$. Choose an integer $s\ge1$ such that $0\le L=R+s\le \gamma$.
+Write $u=h-a$, $D=sh-(q-1)u$. By \eqref{overlap},
+\[
+ S=\sum_{j\ {\rm heavy}}(L-x_j)=Lk-X\ge D+(\gamma-L)(h-k).
+\]
+If $D\ge0$, take $j=L$ in \eqref{integer} and keep the heavy-column
+remainders. Their sum is at least $S+S^2/k\ge D+D^2/h$ by
+Cauchy--Schwarz. Thus
+\[
+ 0\ge2LH-nL(L+1)+D+D^2/h-h(h-1).
+\]
+Substituting \eqref{totals} and expanding about $h=a$ gives
+\begin{equation}
+ 0\ge B+Cu+2L\max(0,-u)+\left(\frac{(q-1)^2}{h}-1\right)u^2,
+ \label{certificate}
+\end{equation}
+where
+\[
+ \begin{aligned}
+ B&=2L(q+1)a-nL(L+1)+s(s+1)a-a(a-1),\\
+ C&=q+2r+s^2+5s+2-2w .
+ \end{aligned}
+\]
+
+\textbf{Lemma 2.}
+\emph{Let $r\ge4$, $q\ge3$, $0<L\le \gamma$, $B\ge0$ and $0\le C\le2L$.
+Then the array has exactly $qn+a$ marks, $B=0$, $h=k=a$ and every
+degree is $q$ or $q+1$. In a heavy column
+$x_j=R$, and in a light column $x_j\in\{L,L+1\}$. The dual conclusions hold.}
+
+\newpage
+\emph{Proof.}
+If $D\ge0$, all terms in \eqref{certificate} are nonnegative after
+combining the linear terms. Hence $B=u=0$. Since $D=sa>0$, equality
+in $S^2/k\ge D^2/h$ forces $k=h$ and $S=D$. Equality in Cauchy--Schwarz
+gives $L-x_j=s$ on heavy columns. The discarded remainders vanish on
+light columns. Also $H=(q+1)a$ since $L>0$, so the heavy rows have
+degree $q+1$. The light rows must all have degree $q$ to reach $qn+a$.
+Now transpose.
+
+To exclude $D<0$, put $\delta=q-1-s\ge L$. First $s\le2L$, since
+otherwise
+\[
+ C=2L(q+1)-(2s+1)\delta+1-s^2-2a
+ \le -(s+2)\delta+s-1-2a<0.
+\]
+Also $a\ge\delta$. Otherwise $a\le q-s-2$ and $n=q^2+L-s$ give
+\[
+ B\le 2L(q+s+2)(q-s-2)-2L(q^2-s)<0.
+\]
+If $D<0$, let $p$ be the first integer above $a$ with
+$D_p=sp-(q-1)(p-a)<0$. Then $p\le h$ and
+$-p<-\delta\le D_p<0$, so $D_p+D_p^2/p\le0$.
+Adding this nonpositive quantity to the right side of \eqref{cut}
+with $m=p$, $j=L$ gives \eqref{certificate} with $h=p$ and $u=p-a$.
+Its right side is strictly positive. \hfill$\square$
+
+\section{Proof of Theorem 1}\label{small}
+We use $z(3)=6$, $z(2)=3$ for $q=2$ and $z(15)=61$, $z(14)=56$
+for $q=4$, $r=6,7$ \cite[Table~1]{DDR}. Lean checks these cases independently.
+
+\textit{Four deletions.}
+For $q\ge3$, $w=9$ and $s=1$ give $a=(q-1)(q-2)$, $L=C=q-2$
+and $B=0$. Lemma~2 gives the bound and the degrees at equality.
+
+\textit{Five to seven deletions.}
+Take $w=z(r)+1$. For $u\le0$ use \eqref{certificate}
+with the following parameters. Here $D>0$ and $2L-C>0$, so $B>0$
+gives a contradiction. The final two columns give the choice of $j$
+in \eqref{cut} and the excess of its right side at $m=a+2q-4$.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$r$ & $a$ & $L$ & $B$ & $2L-C$ & $j$ & Excess\\
+\midrule
+5 & $(q-2)^2$ & $q-3$ & $2(q-2)$ & $q+2$ & $q-2$ & $2(q-2)^2$\\
+6 & $(q-2)(q-3)$ & $q-4$ & $2(q-3)$ & $q+6$ & $q-3$ & $2(q-2)(q-4)$\\
+7 & $(q-3)^2$ & $q-4$ & $6(q-3)$ & $q+6$ & $q-3$ & $4q-14$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $1\le u\le v=2q-5$. Now choose $b$ in heavy columns and a
+possibly different $L$ in light columns. By \eqref{integer},
+\[
+ h(h-1)\ge2bX-kb(b+1)+2L(H-X)-(n-k)L(L+1).
+\]
+When $b\le L$, $L\ge0$ and $b+L+1\le2\gamma$, insert \eqref{overlap}.
+The coefficient of $k$ becomes $(L-b)(L+b+1-2\gamma)\le0$.
+Replace $k$ by $h$ and $H$ by $(q+1)h$. With $X_0=Rh+(q-1)u$ this gives
+\[
+ 0\ge F=2bX_0-hb(b+1)+2L((q+1)h-X_0)-(n-h)L(L+1)-h(h-1).
+\]
+In each range $F>0$. Where we use concavity we give both endpoint values.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccll}
+\toprule
+$r$ & $u$ & $(b,L)$ & $F$ & Endpoints\\
+\midrule
+5 & $[1,v]$ & $(R,q-2)$ & $2+(u-1)(2q-2-u)$ & \\
+6 & $[1,q-3]$ & $(R,q-3)$ & $u(2q-7-u)$ & \\
+6 & $[q-2,v]$ & $(R+1,q-3)$ & $(4q-11)u-u^2-2a$ & $a,\ 2(q-3)^2$\\
+7 & $[1,q-4]$ & $(R,q-4)$ & $6q-18+(2q-15)u-u^2$ & $8q-34,\ q^2-9q+26$\\
+7 & $q-3$ & $(R+1,q-4)$ & $(q-3)(q-4)$ & \\
+7 & $[q-2,v]$ & $(R+1,q-3)$ & $(4q-9)u-u^2-2q(q-3)$ & $q^2-7q+14,\ 2a+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Constructions and the Fano obstruction}\label{geometry}
+It remains to exhibit the incidences among the deleted points and lines.
+
+\textbf{Four and five deletions.}
+Choose $r-1$ points on a line and one point off it. Delete these points,
+the line, and the $r-1$ lines joining the last point to the others. The
+deleted configuration has $3(r-1)$ incidences, as required. This is the
+construction of Cheng et al.\ \cite[Theorem~4.1]{Cheng}, also given for
+$r=4$ by Dybizbański, Dzido and Radziszowski \cite[Theorem~2]{DDR}.
+For $r=5$, $q=2$ use $z(2)=3$ directly.
+
+\textbf{Six deletions.}
+Take four lines with no three concurrent. Label them in cyclic order
+$AC,CB,BO,OA$ as in Figure~\ref{fig:fano}. Their six intersections
+are $A,B,C,O$ and
+$X=BC\cap AO$, $Y=AC\cap BO$. The three diagonals $AB,CO,XY$
+join pairs of opposite vertices. Each contains just two of the six
+vertices, since any other vertex shares an original line with one of
+the pair. Delete the six vertices, the four lines and the diagonals
+$AB,CO$. This gives $4\cdot3+2\cdot2=16$ mutual incidences.
+
+\textbf{Seven deletions.}
+Also delete $XY$ and $Z=AB\cap CO$. The point $Z$ lies on none of
+the four original lines, since $AB$ and $CO$ meet each of them at
+distinct vertices. Counting $X,Y$ on $XY$ and $Z$ on $AB,CO$ brings
+the total to 20. The only possible further incidence is $Z\in XY$.
+
+In the Desarguesian plane $\PG(2,q)$ take $A,B,C$ as the coordinate
+points. Since no three of $A,B,C,O$ are collinear, we may rescale the
+coordinates to put $O=(1,1,1)$. Then
+\[
+ X=(0,1,1),\qquad Y=(1,0,1),\qquad Z=(1,1,0).
+\]
+The line $XY$ has equation $x+y-z=0$, so it contains $Z$ precisely
+in characteristic two.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/fano.pdf}
+\caption{Seven deletions in $\PG(2,q)$. The lines $AO,BO,CO$ appear as
+$AX,BY,CZ$ in the matrices. Only labelled points count. The circle on
+the right represents $XY$. The matrices differ only at $(Z,XY)$.}
+\label{fig:fano}
+\end{figure}
+
+Deleting any Fano subplane gives 21 incidences. For any odd prime power $t$, the Hall plane
+of order $t^2$ contains a Fano subplane by a theorem of H.~Neumann
+\cite{Neumann,RR}. This proves the remaining equality assertion of
+Theorem~1. \hfill$\square$
+
+\begin{samepage}
+No choice of seven points and seven lines in $\PG(2,q)$ gives 21
+incidences in odd characteristic. At 21 incidences the pair bound
+$\sum_i d_i(d_i-1)\le42$ forces degree three throughout, with every
+pair covered. In this Fano plane, take the four lines missing a fixed
+point. No three concur, since every other point lies on just two of
+them. The remaining lines join opposite vertices and concur at the
+fixed point, contrary to the coordinate calculation.
+\par
+\end{samepage}
+
+For $q=5$ Afzaly and McKay obtained $z(24)=122$ \cite[Table~3]{CRWR}.
+For $q=9$ the Hall plane gives $z(84)=791$, one more than deletion
+in $\PG(2,9)$ can achieve.
+
+\section{Explicit bounds for fixed deletion sizes}\label{variable}
+For $r\ge4$ define
+\[
+ P(r)=\min_{j\ge1,\ j\in\mathbb Z}
+ \left\lfloor\frac{r(r-1)}{2j}+\frac{r(j+1)}2\right\rfloor .
+\]
+This is Roman's bound for $z(r)$, obtained by summing
+\eqref{integer} over the $r$ columns and optimising over $j$
+(see \cite[Theorem~3.5]{DHS}). Lemma~2 gives the same
+bound on the excess over $(q+1)(N-2r)$. The argument gives explicit thresholds by
+testing the signs of two linear functions of $q$.
+
+\textbf{Corollary 3.}
+\emph{For each fixed $r\ge4$ and all sufficiently large integers $q$,}
+\[
+ z(N-r)\le(q+1)(N-2r)+P(r).
+\]
+
+\emph{Proof.}
+Take $j$ minimising the expression before rounding, with ties broken
+towards the smaller integer. The consecutive differences have the sign
+of $j(j+1)-(r-1)$, so $j$ is the least positive integer with
+$j(j+1)\ge r-1$. In particular $2\le j\le\lfloor r/2\rfloor$.
+Set $s=j-1$ and $w=P(r)+1$ in Lemma~2. Then $L\le \gamma$ and the
+other range conditions hold for large $q$. The polynomial $B$ is
+affine in $q$, with coefficient
+\[
+ 2(s+1)w-r(r+s^2+3s+1)
+ =2j\left(w-\frac{r(r-1)}{2j}-\frac{r(j+1)}{2}\right)>0 .
+\]
+Thus $B>0$ eventually, contradicting Lemma~2.
+\hfill$\square$
+
+\textbf{Three further exact families.}
+Sometimes the constant term of $B$ permits a sharper result. With $s=2$
+the following substitutions satisfy Lemma~2.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$r$ & $w$ & $B$ & $C$ & Range\\
+\midrule
+8  & 26 & $4q-14$ & $q-20$ & $q\ge20$\\
+9  & 30 & 6  & $q-26$ & $q\ge26$\\
+10 & 35 & 10 & $q-34$ & $q\ge34$\\
+11 & 41 & $4q-20$ & $q-44$ & $q\ge44$\\
+12 & 46 & 10 & $q-52$ & $q\ge52$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r=8,11$ this gives $z(N-r)\le U_r(q)+1$. For $r=9,10,12$
+we have $w-1=z(r)$ \cite[Table~1]{DDR}, giving
+$z(N-r)\le U_r(q)$. These last three bounds are
+attained whenever a plane of order $q$ contains a subplane of order
+three. Indeed, inside that subplane of 13 points and 13 lines, first
+remove four, three or one point--line pairs, respectively. For four use
+the configuration with nine incidences from Section~\ref{geometry}, for
+three use a triangle and its sides, and for one use an incident pair.
+The remaining $r$ points and $r$ lines have $52-8(13-r)+e$ incidences,
+where $e=9,6,1$, respectively. Deleting these remaining sets from the
+ambient plane proves equality. In particular this works for $q=3^i$
+in the indicated ranges, using the prime subfield.
+
+\newpage
+\section{A uniform deletion bound}\label{uniform}
+The integer pair bound $P(r)$ in Corollary~3 is useful for fixed $r$.
+We now give an explicit range for a bound that allows $r$ to grow with $q$.
+Put
+\[
+ s=\frac{\sqrt{4r-3}-1}{2},\qquad r=s^2+s+1,\qquad w=W(r)=r(s+1).
+\]
+Here $s$ is real. The classical pair bound of Reiman gives $z(r)\le w$
+\cite[Theorem~3.1]{DHS}. Indeed $e$ marks in a rectangle-free square of
+side $r$ give $e^2/r-e\le r(r-1)$ by counting ordered pairs.
+
+\textbf{Theorem 4.} \emph{For integers $r\ge10$ and $q\ge s(s+1)^2$,}
+\begin{equation}
+ z(N-r)\le(q+1)(N-2r)+\lfloor w\rfloor. \label{main}
+\end{equation}
+\emph{Attaining the unrounded bound forces $s$ to be an integer.
+On each side there are then $(q-s)(q-s^2)$ vertices of degree $q+1$
+and the rest have degree $q$, with block degrees as in \eqref{blockdegrees}.}
+
+The proof retains the squared deviations in both ordered-pair counts.
+A heavy row meeting unusually many heavy columns must meet columns of
+degree below $q$. The deviations in those columns can therefore be used
+to control the row count, and conversely.
+
+\emph{Proof.} \textit{Degrees and overlap.}
+Set $n=N-r$, $R=q+1-r$ and
+\[
+ a=n-r(q+1)+w=(q-s)(q-s^2).
+\]
+Suppose there are at least $qn+a=(q+1)(N-2r)+w$ marks.
+Use $h,k,H,K,X$ as in Section~\ref{counts}, without assuming $h\ge k$. Write
+$h=a+u$, $k=a+v$, $H=(q+1)h+P$, $K=(q+1)k+Q$,
+$t_+=\max(t,0)$ and $t_-=(-t)_+$.
+
+Column $j$ has degree $d_j$, meets $x_j$ heavy rows and has deficiency
+$\delta_j=(q-d_j)_+$. Use primed variables on rows. Put
+\[
+ D_C=\sum_j\delta_j,\quad E_C=\sum_j(q-x_j)\delta_j,
+ \qquad D_R=\sum_i\delta'_i,\quad E_R=\sum_i(q-x'_i)\delta'_i.
+\]
+Then $E_C\ge D_C$, $E_R\ge D_R$. Counting marks gives
+$D_C\le v+Q$, $D_R\le u+P$, so $P\ge u_-$, $Q\ge v_-$.
+For each heavy row $i$ let $Y_i=\sum_{j\sim i}\delta_j$, summing over
+its marks. Counting other rows met by $i$ gives
+\[
+ n-1\ge\sum_{j\sim i}(d_j-1)\ge(q-1)d'_i+x'_i-Y_i,
+ \qquad Y_i\ge(x'_i-R)_+ .
+\]
+Summing over heavy rows gives $(n-1)h\ge(q-1)H+X-qD_C+E_C$.
+Add the transpose and use $D_C+D_R\le u+v+P+Q$ to get
+\begin{equation}
+ X_0=(q-r/2)(h+k)-(q-1)a,\qquad
+ 2\gap:=2(X_0-X)\ge E_C+E_R-D_C-D_R\ge0. \label{ov}
+\end{equation}
+
+\subsection*{Locating the heavy counts}
+We first show that
+\begin{equation}
+ -2sq\le u,v\le sq,\qquad h,k\le q^2. \label{range}
+\end{equation}
+Counting ordered pairs among the heavy rows and applying Cauchy--Schwarz
+gives $H^2-nH\le nh(h-1)$. Consequently, with $h_0=nq/(q+r)$,
+\begin{equation}
+ P^2+(2(q+1)h-n)P\le(q+r)h(h_0-h),\qquad
+ h_0-a=\frac{s^2r(q-s)}{q+r}\le sq. \label{rangeproof}
+\end{equation}
+Thus $h\le h_0$ (otherwise the left side is nonnegative and the right
+side negative), and likewise $k\le h_0$. This proves the upper bounds
+since $a+sq<q^2$.
+
+Since $s\ge5/2$ and $q\ge s(s+1)^2>sr$, we have
+$(s+1)r\le q+s+1$ and $n=(q-s)(q+s+1)$. Thus
+$n-a=(q-s)r\le n/(s+1)$ and $a\ge5n/7$. Also
+$h_0-a\le s^2 n/((s+2)q)$ by $(s+2)qr\le(q+r)(q+s+1)$.
+By \eqref{ov} and $k\le h_0$,
+\[
+ h\ge\frac{(r-2)a}{2q-r}-(h_0-a)
+ \ge\frac nq\left(\frac{5(r-2)}{14}-\frac{s^2}{s+2}\right)\ge\frac nq .
+\]
+Indeed the bracket exceeds one at $s=5/2$ and increases thereafter
+since $5(2s+1)/14>1$ and the derivative of $s^2/(s+2)$ is below one.
+If $u<0$, use $P\ge a-h$ in \eqref{rangeproof}, whose left side is
+increasing in $P\ge0$ now that $h\ge n/q$. Rearranging gives
+\[
+ \left(q+1-r-\frac{n-a}{h}\right)(-u)\le(q+r)(h_0-a)=s^2r(q-s).
+\]
+Since $r-1\le q/(s+1)$, the factor on the left is at least $q(s-1)/(s+1)$.
+Thus $-u\le s^2r(s+1)/(s-1)\le2sq$ by $r\le2(s^2-1)$.
+Transposing proves \eqref{range}.
+
+\subsection*{The two pair counts}
+To motivate the centres, imagine deleting a subplane of order $s$.
+A line disjoint from it meets the $r$ deleted lines in distinct points.
+A surviving line through a deleted point meets the other $r-(s+1)=s^2$
+deleted lines in distinct retained points. Thus a heavy column meets
+$R$ heavy rows and a light one meets $R+s$. We shift both centres
+by $u/q$ to allow for the change in $h$.
+For $t=u,v$ put $b_t=R+t/q$ and $L_t=b_t+s=q-s^2+t/q$. Define
+\[
+ J_C=\sum_{j\ {\rm heavy}}(x_j-b_u)^2,\qquad
+ I_C=\sum_{j\ {\rm light}}(x_j-L_u)^2
+\]
+and define $J_R,I_R$ on rows with $v$ in place of $u$. Expand
+$\sum_j x_j(x_j-1)\le h(h-1)$ about these two centres.
+Using $\sum_j x_j=H$ and $\sum_{j\ {\rm heavy}}x_j=X$ gives
+\begin{align}
+ 0&\ge F_u+(2L_u-1)P+2s\gap+J_C+I_C, \label{pairs}\\
+ F_u&=(2L_u-1)(q+1)h-nL_u^2-h(h-1)-2sX_0+(2sb_u+s^2)k. \notag
+\end{align}
+For $F_v$ interchange $h,k$ and $u,v$. Direct expansion gives
+\begin{equation}
+ F_u+F_v=A(u+v)+\frac{q+r-1}{q^2}(u^2+v^2)+\frac{4s}{q}uv,
+ \qquad A=q-2sr+s^2+4s. \label{exp}
+\end{equation}
+The linear term can be negative. We pair $J_R$ with $I_C$ and
+$J_C$ with $I_R$, using \eqref{ov} on part of the overlap term. Write
+$\ell=s-1$. In the sum of \eqref{pairs} and its transpose we have
+\[
+ 4s\gap\ge 4\gap+2\ell(E_C+E_R)-2\ell(D_C+D_R).
+\]
+
+\subsection*{Using deficient columns to bound row deviations}
+Put $B=(1-1/s)(s^3-s)$. We claim that
+\begin{equation}
+ J_R+I_C+2\ell E_C+2\gap
+ \ge Bv_+-\frac{2\ell}{q}u_+v_+-(s+r-2)u_- . \label{key}
+\end{equation}
+For $v\le0$ the right side is nonpositive. Suppose $v>0$ and put
+\[
+ m=v/q\in(0,s],\qquad p=q-L_u=s^2-u/q\in[s^2-s,s^2+2s].
+\]
+For a light column $j$ put $z_j=q-x_j\ge0$ and
+$C_j=(p-z_j)^2+2\ell z_j\delta_j$. Then
+$\sum_{j\ {\rm light}} C_j=I_C+2\ell E_C$.
+
+Fix a heavy row $i$. Put $y=x'_i-R$ and let $S_i$ be the set of light
+columns meeting $i$. If $S_i$ is nonempty, take $z=\min_{j\in S_i}z_j$.
+Retain the square from a minimising column and bound every other
+$z_j$ below by $z$. Since $Y_i=\sum_{j\in S_i}\delta_j\ge y$,
+\[
+ \sum_{j\in S_i}C_j\ge (p-z)^2+2\ell zY_i
+ \ge 2\ell py-\ell^2y^2+(z-p+\ell y)^2 .
+\]
+For $S_i$ empty the same inequality holds with $z=p$, since then
+$Y_i=0$. Adding $q(y-m)^2$ and dropping the square gives
+\[
+ q(y-m)^2+\sum_{j\in S_i} C_j
+ \ge 2\ell pm-\ell^2m^2+2\ell(p-\ell m)(y-m),
+\]
+where the omitted quadratic term is $(q-\ell^2)(y-m)^2\ge0$.
+Each light column meets at most $q$ heavy rows. Sum over heavy rows
+and divide by $q$ to obtain
+\begin{equation}
+ J_R+I_C+2\ell E_C\ge h(2\ell pm-\ell^2m^2)/q+\lambda(X-hb_v),
+ \qquad \lambda=\frac{2\ell(p-\ell m)}q. \label{charge}
+\end{equation}
+Here $0\le\lambda\le2$, since $p\ge s^2-s\ge \ell m$ and
+$\ell(s^2+2s)\le q$. Also
+\[
+ X_0-hb_v=(r/2-1)(u+v)+(2r-1-w-u)v/q\ge-(r/2-1)u_-,
+\]
+since $u/q\le s$, $w/q\le1+1/(s(s+1))\le8/7$ and $r/2-1\ge s+8/7$. Adding $2\gap$
+therefore bounds the left side of \eqref{key} below by
+$h(2\ell pm-\ell^2m^2)/q-(r-2)u_-$. Finally
+\begin{align*}
+ h(2\ell pm-\ell^2m^2)/q
+ &=\frac{hv}{q^2}\left(2\ell s^2-2\ell u/q-\ell^2 v/q\right)\\
+ &\ge\frac{hv}{q^2}(s^3-s)-2\ell u_+v/q\\
+ &\ge Bv-su_--2\ell u_+v/q .
+\end{align*}
+Here $v\le sq$, $h\le q^2$, $h\ge a-u_-\ge(1-1/s)q^2-u_-$
+and $(s^3-s)v/q^2\le s$. This proves \eqref{key}.
+
+\subsection*{Conclusion and equality}
+Add \eqref{pairs} to its transpose. Use \eqref{exp}, the estimate for $4s\gap$, \eqref{key} in both directions and $D_C+D_R\le u+v+P+Q$.
+By \eqref{range},
+\[
+ (4suv-4\ell u_+v_+)/q\ge-4s^2(u_-+v_-).
+\]
+Dropping the nonnegative diagonal quadratic terms gives
+$0\ge T(u,P)+T(v,Q)$, where
+\[
+ T(t,e)=(A-2\ell)t+(2L_t-1-2\ell)e+Bt_+-(4s^2+s+r-2)t_- .
+\]
+Since $L_t\ge q-s^2-2s$, the coefficient of $e$ is positive.
+Substitute $e\ge t_-$ and simplify to find
+\[
+ T(t,e)\ge(q-w+s+4)t_+ + (q+2s^3-6s^2-8s)t_- .
+\]
+The first coefficient is at least $3$ and the second is at least
+$s(3s^2-4s-7)>0$ for $s\ge5/2$.
+Thus $u=v=P=Q=0$. The deficiencies vanish, so the mark total is
+exactly $qn+a$. This proves \eqref{main}, including the rounding.
+
+Now \eqref{pairs} and its transpose force all four sums of squares
+to vanish. The degrees into the two column sets, also valid dually, are
+\begin{equation}\label{blockdegrees}
+\begin{array}{c|cc}
+ &\text{heavy columns}&\text{light columns}\\ \hline
+ \text{heavy row}&q+1-r&r\\
+ \text{light row}&q-s^2&s^2
+\end{array}
+\end{equation}
+There are $n-a>0$ light rows, so $s^2$ and hence $s=r-1-s^2$ are
+integers. \hfill$\square$
+
+For example $P(15)=63$ whereas $\lfloor W(15)\rfloor=64$.
+When $r=s^2+s+1$ with $s$ integral, they give the same excess.
+
+\newpage
+\section{Recognising a deleted configuration}\label{completion}
+
+A \emph{completion} embeds all marked cells in a plane of order $q$.
+It preserves the old row and column labels and may add marks in old
+cells. Uniqueness allows relabelling the new points and lines.
+
+\subsection{A completion criterion}\label{criterion}
+Suppose we have $N-r$ rows and as many columns, with $0\le r\le q+1$.
+Assume all degrees are $q+1$ or $q$. Call the corresponding vertices
+\emph{full} or \emph{ordinary}. For each ordinary row $i$, let $C_i$
+consist of $i$ and all rows missing it. Write $M$ for the incidence
+matrix of the array and $W=J+qI-MM^{\mathsf T}$, where $J$ is the
+all-ones matrix. The $i$th row of $W$ is the indicator of $C_i$.
+
+\textbf{Criterion.}
+\emph{Suppose the following three conditions hold.}
+\begin{enumerate}
+\item \emph{Every full row meets every other row and every ordinary
+column contains a full row.}
+\item \emph{There is at least one full column, and every full column
+meets every other column.}
+\item \emph{If $i,j$ are ordinary and $j\in C_i$, then $C_i=C_j$.}
+\end{enumerate}
+\emph{Then the array has a unique completion. No mark is added in an
+old cell.}
+
+\emph{Proof.}
+Full columns cannot gain marks. A new mark in an ordinary column
+would create a rectangle with the full row on that column.
+
+Every full column contains precisely $r$ ordinary rows, since the
+degrees of its $q+1$ rows, each reduced by one, sum to $N-r-1$.
+For every ordinary row $i$ and every full column $j$ we have
+\begin{equation}\label{partition}
+ \bigl|\{x\in C_i:M_{xj}=1\}\bigr|=1.
+\end{equation}
+If $i$ lies on $j$, it is the unique such $x$. Otherwise the $q$
+columns through $i$ meet $j$ in $q$ different rows, leaving one.
+
+By conditions 1 and 3 the distinct sets $C_i$ partition the ordinary
+rows. Counting on a full column gives exactly $r$ sets. Append their
+indicators as the columns of $U$. Then $W=UU^{\mathsf T}$, so the
+rows of $[\,M\ U\,]$ are sets of size $q+1$ that meet pairwise once.
+These new columns are forced, since each ordinary row needs exactly
+one new column and must meet every row it missed on that column.
+
+It remains to add the missing rows. Regard the $N$ columns as points
+and the $N-r$ completed rows as lines on them.
+
+\textit{Restoring lines.}
+At most $q+1$ lines pass through each point, since each covers $q$
+other points. Let $f_x$ be $q+1$ minus the degree of $x$. Counting incidences
+and ordered pairs of lines gives
+\[
+ \sum_x f_x=r(q+1),\qquad \sum_x f_x^2=r(q+r).
+\]
+For $r>0$ the second sum is less than twice the first, so $f_x=1$
+for some $x$. The $q$ lines through $x$ leave $q$ other points
+uncovered. These points together with $x$ must form a new line.
+Every line avoiding $x$ meets the $q$ lines through $x$ in distinct
+points, so it meets the new line once. Repeat until $r=0$, when all
+point pairs are covered. \hfill$\square$
+
+\newpage
+\subsection{Four deletions and subplanes}\label{subplane}
+In Figure~\ref{fig:completion} each ordinary row has lost one line.
+The other retained points on that line are exactly the rows it misses.
+In the four-deletion construction in $\PG(2,7)$ the deleted lines
+lose $3,2,2,2$ points, leaving groups of sizes $5,6,6,6$.
+They account for all $\binom52+3\binom62=55$ missing row pairs.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/completion.pdf}
+\caption{Recovering four lines from $401$ marks. In (a) the dots form
+the retained array and the squares complete it. Panel (b) restricts $W$
+and $U$ to the $23$ ordinary rows. Each block gives one new column.}
+\label{fig:completion}
+\end{figure}
+
+\textbf{Theorem 5.}
+\emph{For $q\ge2$, every array attaining $U_4(q)$ completes uniquely
+to a plane of order $q$. The deleted points and lines form a
+\emph{near-pencil} consisting of three collinear points, a fourth point
+off their line and the four lines determined by these points.
+In particular $z(N-4)=U_4(q)$ if and only if a plane of order $q$ exists.}
+
+\emph{For integral $s\ge2$, set $r=s^2+s+1$. If $s=2$ take $q\ge4$,
+and if $s\ge3$ take $q\ge s(s+1)^2$. Then}
+\[
+ z(N-r)\le E=(q+1)(N-2r)+r(s+1).
+\]
+\emph{A plane of order $q$ containing a subplane of order $s$ gives
+equality. Conversely, in these ranges with $q\ge8$, every array
+attaining $E$ completes uniquely,
+and the added points and lines form a subplane of order $s$.}
+
+\textbf{Consequence for seven deletions.}
+By Theorems~1 and~5, for every prime power $q\ge8$,
+\[
+ z(q^2+q-6)=
+ \begin{cases}
+ U_7(q) & \text{if a plane of order $q$ contains a Fano subplane},\\
+ U_7(q)-1 & \text{otherwise}.
+ \end{cases}
+\]
+In particular, for a prime $q\ge11$ the larger value would imply the
+existence of a non-Desarguesian plane of prime order, by the coordinate
+calculation in Section~\ref{geometry}. The proof does not decide which
+value occurs for such $q$.
+
+\newpage
+\emph{Proof.}
+\textit{Four deletions.}
+Suppose $q\ge3$. Section~\ref{small} gives only full and ordinary
+degrees. A full row meets
+$q(q+1-r)+(q-1)r=n-1$ other rows, and likewise for full columns.
+An ordinary row meets $q-2$ or $q-1$ full columns. In particular the
+first two conditions hold, and $b=4\le q+1$.
+
+Every $C_i$ has size at most $q-1$, since $i$ meets at least
+$q(q-2)+(q-1)2=q^2-2$ other rows. Suppose $i,j$ are distinct ordinary
+rows missing each other. If $x\in C_i\setminus C_j$, every full
+column through $x$ must contain a member of $C_j\setminus C_i$ by
+\eqref{partition}. These members are distinct since two rows meet
+at most once. This requires at least $q-2$ members, but
+$C_i\cap C_j$ contains both $i$ and $j$, leaving at most $q-3$.
+This proves condition 3, so the criterion gives unique completion.
+
+For $q=2$ the six marks in the $3\times3$ array form a triangle of
+points and their joining lines. Indeed the pair bound forces every
+degree to be two. No mark can be added in an old cell. The three
+rows must gain distinct new columns since each pair already meets.
+The fourth new column avoids all three rows. Now view the seven
+columns as points. Each old column has defect one, so the first step
+of the restoring lines argument gives a forced fourth row. Only
+three rows remain to be added, and Section~\ref{criterion} applies.
+
+In either case the deleted block has nine marks. The pair count
+forces column degrees $3,2,2,2$. Each two-point line must contain
+the point off the three-point line and a different point on it.
+This gives exactly the construction of Section~\ref{geometry}.
+
+\textit{Subplanes.}
+The upper bounds are Theorems~1 and~4, and deleting a subplane
+recovers $r(s+1)$ incidences. Suppose $E$ is attained. For $s\ge3$
+we have the degrees in \eqref{blockdegrees}. We prove the same
+statement for $s=2$ and $q\ge7$ in Section~\ref{sevenproof}.
+
+Here $b=r\le q+1$. As for four deletions, conditions 1 and 2 follow
+from the degrees. Every ordinary row meets $q-s^2$ full columns and
+$s^2$ ordinary columns. Thus it meets $q(q-s^2)+(q-1)s^2=q^2-s^2$
+other rows, giving $|C_i|=q-s$. Each full column meets $C_i$ once.
+
+For distinct sets $C_i,C_j$ we have $|C_i\setminus C_j|\ge q-s^2$.
+Indeed, take $x\in C_j\setminus C_i$. The full columns through $x$
+give distinct members of $C_i\setminus C_j$ by \eqref{partition}. Moreover, if distinct ordinary rows $i$ and $j$
+meet and $C_i\cap C_j\ne\varnothing$, they meet on an ordinary column,
+since they both belong to $C_z$ for any $z$ in the intersection.
+Take $x=j$ in the preceding argument. The full columns through $j$
+cannot use $i$ itself, so $|C_i\cap C_j|\le s^2-s-1$.
+
+Suppose now that $j\in C_i$ but $C_i\ne C_j$. Count pairs $(x,y)$ with
+$x\in C_i\setminus C_j$ and $y\in C_x\setminus C_i$. There are at
+least $(q-s^2)^2$ pairs, since $j\notin C_x$ gives $C_x\ne C_i$.
+Yet $y$ meets $i$, and $x\in C_i\cap C_y$. Thus $y$ lies on one of
+the $s^2$ ordinary columns through $i$, each containing $s^2-1$ other
+ordinary rows. Each $y$ allows at most $s^2-s-1$ choices of $x$. Hence
+\begin{equation}\label{twostep}
+ (q-s^2)^2\le s^2(s^2-1)(s^2-s-1).
+\end{equation}
+For $s\ge3$ the left side exceeds $s^6$ and the right side is smaller.
+For $s=2$ and $q\ge8$ this would give $16\le12$. This proves condition 3.
+
+The criterion gives the completion. Each added line contains $q-s$
+old points, hence $s+1$ new points. The dual argument gives the same
+degree for every new point.
+Two new points cannot share an old line, since every old defect is
+at most one. Their unique joining line is new, proving the subplane
+assertion. \hfill$\square$
+
+In particular, for a prime power $s$ and $q=s^i$ with $i\ge4$,
+the subfield plane in $\PG(2,q)$ proves equality. Both the order
+and the number of deletions can tend to infinity.
+
+\newpage
+\subsection{Seven deletions at small orders}\label{sevenproof}
+\textbf{Degrees at equality.}
+Suppose $q\ge7$ and $U_7(q)$ is attained. Apply Section~\ref{counts}
+with $r=7$, $w=21$, $s=2$. Then
+\[
+ a=(q-2)(q-4),\quad L=q-4,\quad B=0,\quad C=q-12.
+\]
+If $h\le a$, the first paragraph of the proof of Lemma~2 needs only
+$C\le2L$. It gives $h=k=a$, degrees $q,q+1$, and $x_j=L-2$ on heavy
+columns and $L$ or $L+1$ on light columns. Since
+$(q+1)a=a(L-2)+(n-a)L$, we have $L$ throughout the light columns.
+Transposing gives \eqref{blockdegrees}.
+
+Suppose $u=h-a>0$. We retain two terms previously dropped. In a light
+column put $\delta=q-d_j$ and $z=q-1-x_j$, so $0\le\delta\le z+1$.
+In \eqref{overlap} we may subtract $\sum z\delta$ from the upper bound
+on $2X$, by using $x_j\delta$ for the actual shortfall. Indeed the estimate
+$(q-1)\delta$ overcounts the shortfall by exactly $z\delta$, and
+the analogous correction for the transpose is nonnegative.
+Also $\sum\delta\ge k-a$, since the total is exactly $qn+a$.
+Both sums are over light columns.
+
+Use the two tangents of Section~\ref{small}, with $b=L-p$ for $p=2,1$.
+Keeping the light-column remainder in \eqref{integer} gives
+\[
+ 0\ge F+p(2\gamma-b-L-1)(h-k)
+      +\sum_{\rm light}\big((z-3)(z-2)+p z\delta\big).
+\]
+Each summand is at least $3\delta$ for $p=2$ and $\delta$ for $p=1$.
+This is immediate for $z\ge2$, and follows from $\delta\le z+1$
+for $z=-1,0,1$. Substitution gives, respectively,
+\[
+ 0\ge u(2q-10-u)+(h-k),\qquad
+ 0\ge u(4q-16-u)-2a.
+\]
+Hence $u\ge2q-10$. On $[2q-10,2q-6]$ the second right side is at least
+its common endpoint value $2((q-5)^2-3)>0$. Thus $u\ge2q-5$.
+
+Taking $m=a+2q-3$, $j=q-3$ in \eqref{cut} gives an excess of
+$2(2q-7)$, so $u\le2q-4$. Finally $b=q-5$, $L=q-3$ in Section~\ref{small}
+give $0\ge F=u(4q-7-u)-2q^2-2q+12$. Its values at $2q-5$ and $2q-4$
+are $2(q^2-8q+11)$ and $2(q-6)(q-2)$, both positive. This proves the
+degree assertion.
+
+\textbf{The exception at $q=7$.}
+Here \eqref{twostep} reduces to $9\le12$. In fact
+\[
+ z(50)=365
+\]
+with an extremal array admitting no completion. Take the adjacency
+matrix of the Hoffman--Singleton graph, a $7$-regular graph on $50$
+vertices of girth five with an independent set of size $15$
+\cite[Corollary~19]{Hafner}. Mark the diagonal at these $15$ vertices.
+Two nonadjacent vertices have at most one common neighbour. Adjacent
+ones have none, and at most one gets a diagonal mark. Thus the array is
+rectangle-free with $50\cdot7+15=365=U_7(7)$ marks.
+
+No completion could add marks in old cells, by extremality. Among the
+$35$ ordinary vertices the average degree is $(35-15)7/35=4$.
+Take an ordinary vertex with two ordinary neighbours. Its row misses both
+their rows, so all three would need the same new column. But the two
+neighbours already meet in the original vertex's column. \hfill$\square$
+
+\newpage
+\section{Bipartite Ramsey numbers}
+Let $b_q(2)$ be the least side forcing a monochromatic rectangle in
+every $q$-colouring of a square array. Equivalently, it is the diagonal
+$q$-colour bipartite Ramsey number of $C_4$. Dybizbański, Dzido and
+Radziszowski \cite[Theorem~8]{DDR} proved $b_q(2)\le q^2+q-2$ for
+$q\ge5$. We obtain a saving of order $q^{2/3}$.
+
+\textbf{Corollary 6.} \emph{For every integer $q\ge7$, let}
+\[
+ d(q)=\max\{d\in\mathbb Z_{\ge0}:d^3+qd<q^2\}.
+\]
+\emph{Then}
+\begin{equation}
+ b_q(2)\le q^2+q-d(q)\le q^2+q-
+ \left\lfloor q^{2/3}-\tfrac13 q^{1/3}\right\rfloor .\label{ramsey}
+\end{equation}
+
+\emph{Proof.} A colouring without a monochromatic rectangle requires
+$n^2\le qz(n)$. Set $r=d(q)+1$, $n=N-r$, and take $s$ and $w$ as
+in Section~\ref{uniform}. As $r-1=s(s+1)$,
+\[
+ q^2-q(r-1)-(r-1)^3=(q-s(s+1)^2)(q+s^2(s+1)).
+\]
+Thus $q>s(s+1)^2$. For $q\ge32$ we have $r\ge10$, so Theorem~4 gives
+\[
+ n^2-qz(n)\ge q(q+1-w)+(r-1)^2=(q-s)(q-s(s+1)^2)>0 .
+\]
+For $7\le q<32$ we have $4\le r\le9$. The third row below gives
+a sufficient threshold for each $r$. It never exceeds the first $q$
+at which \eqref{ramsey} calls for that value of $r$.
+\begin{center}
+\begin{tabular}{l|rrrrrr}
+$r$ & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+Excess bound $w'$ & 9 & 12 & 16 & 21 & 25 & 29\\
+$q_0$ & 7 & 10 & 14 & 19 & 22 & 26\\
+First $q$ with $d(q)\ge r-1$ & 7 & 11 & 14 & 19 & 23 & 27
+\end{tabular}
+\end{center}
+Indeed Theorem~1 and Section~\ref{variable} give
+$z(N-r)\le(q+1)(N-2r)+w'$ in the respective ranges.
+In each case $q(q+1-w')+(r-1)^2>0$ for $q\ge q_0$.
+
+For $x=q^{1/3}$ and $y=x^2-x/3$ we have $q^2-qy-y^3=q/27>0$.
+Hence $d(q)\ge\lfloor y\rfloor$, proving the second estimate. \hfill$\square$
+
+For example, $z(53)=401$ and $z(69)=594$. Seven colours cover at most
+$2807$ of $2809$ cells in the first case, and eight cover at most
+$4752$ of $4761$ cells in the second. At $q=512$ the saving below
+$q^2+q$ is $d(512)=61$.
+
+\subsection*{The limitation of the colour-class argument}
+\textbf{Proposition 7.} \emph{For every prime power $s$ and $q=s^3$,}
+\[
+ qz(m)>m^2\qquad(1\le m\le q^2+q-q^{2/3}).
+\]
+\emph{Thus the test $qz(m)<m^2$ cannot yield the full saving
+$q^{2/3}$ below $q^2+q$ at these orders.}
+
+\emph{Proof.} In the subfield plane $\PG(2,s)$ take $s-1$ points
+on a line and one off it, together with the line and the $s-1$ joins
+to the last point. Their complements in the subplane have $r=s^2+1$
+points and $r$ lines, with
+\[
+ w=(s+1)(s^2+s+1-2s)+3(s-1)=q+3s-2
+\]
+incidences. Delete this $r\times r$ block from $\PG(2,q)$. At $n=N-r$
+the remaining $e=(q+1)(N-2r)+w$ incidences satisfy
+$n^2-qe=q(3-2s)<0$.
+For $1\le m\le n$, selecting $m$ rows and $m$ columns uniformly
+and independently gives expected size $em^2/n^2>m^2/q$.
+Thus $qz(m)>m^2$. \hfill$\square$
+
+A single dense set need not extend to a colouring, so this gives no lower
+bound on $b_q(2)$.
+
+\paragraph{Two nested subplanes.}
+For a prime power $v$ put
+\[
+ q=v^6,\quad \ell=\lfloor(v-1)/2\rfloor,\quad d=v^4-\ell,\quad n=q^2+q-d .
+\]
+We can strengthen Proposition~7 to $qz(m)>m^2$ for every $1\le m\le n$.
+
+Indeed, in $\PG(2,v)\subset\PG(2,v^2)\subset\PG(2,q)$ start with a
+near-pencil of $v+1-\ell$ points and as many lines, with $3(v-\ell)$
+incidences. Take its complement in the first plane, then the complement
+of the resulting block in the second. The successive side lengths are
+$v^2+\ell$ and $d+1$. Applying the deletion formula twice gives
+\[
+ w=q+v^3+v-\ell(2v^2-2v+3)>q+v^2+1
+\]
+incidences, since $2\ell\le v-1$. Deleting this block in the largest
+plane gives $n^2-q((q+1)(N-2d-2)+w)=d^2-q(w-q-1)<0$.
+Now apply the averaging argument of Proposition~7.
+
+\paragraph{How much room remains?}
+At $q=s^3$ we have $d(q)=s^2-\lceil s/3\rceil$. Indeed, passing
+from $y=s^2-s/3$ to the next strictly larger integer increases $y^3+qy$
+by at least $q/3$, exceeding the slack $q/27$. Thus for prime powers
+$s$ the best saving below $q^2+q$ obtainable from $qz(m)<m^2$
+lies between $s^2-\lceil s/3\rceil$ and $s^2-1$. For $s=v^2$ the
+upper endpoint falls to $s^2-1-\lfloor(v-1)/2\rfloor$. Can one
+determine the second term in the best saving from this test?
+
+\paragraph{Formal verification.}
+The Lean 4.37.0 companion proves the main bounds and equality results,
+including the two examples in Appendix~\ref{fifty}. The classification
+up to permutations uses the plane and graph results of
+\cite{Pierce,HS,Brouwer} as hypotheses. The count of labelled arrays is
+given here. See \texttt{LEAN.md} for the scope and build instructions.
+
+\appendix
+\section{The two extremal arrays of side 50}\label{fifty}
+\textbf{Proposition.}
+\emph{Up to independent row and column permutations there are exactly
+two rectangle-free $50\times50$ arrays with $365$ marks. Neither admits
+a completion, and they remain inequivalent under transposition.
+With fixed row and column labels there are $(50!)^2/315$ such arrays.}
+
+\emph{Proof.}
+\textit{Recovering the graph.}
+By Section~\ref{sevenproof} and \eqref{blockdegrees} the $15$ full
+rows and $15$ full columns are matched by their marks. Identify each
+matched pair. Join two of the $35$ ordinary rows in a graph $G$ if
+they miss each other. Each closed neighbourhood $C_i$ has size five.
+By Section~\ref{subplane}, distinct neighbourhoods intersect in at
+most two vertices, and nonadjacent vertices with a common neighbour
+meet on an ordinary column and have just one common neighbour.
+
+A triangle forces an isolated $K_5$. Its three closed neighbourhoods
+coincide, and all five members have the triangle in their closed
+neighbourhoods. If every component were a $K_5$, the criterion of
+Section~\ref{criterion} and the last step of Theorem~5 would give a
+plane of order seven containing a Fano subplane, contrary to
+Pierce~\cite{Pierce}. Take a vertex $x$ outside such components.
+Its $4\cdot3=12$ paths of length two without backtracking have
+distinct endpoints. These exhaust its twelve meetings with ordinary
+rows on ordinary columns. Thus any $K_5$ would have to meet $x$ on
+its three full columns, each of which meets that $K_5$ just once by
+\eqref{partition}. Hence $G$ has no triangles. A completion is now
+impossible by the same three-row argument as in Section~\ref{sevenproof}.
+
+\newpage
+Adjoin the $15$ full columns as independent vertices, each adjacent
+to its incident ordinary rows. The resulting $7$-regular graph has
+diameter two. Two ordinary rows that meet either share a full column
+or are at distance two in $G$ by the count above. Two full columns
+meet on an ordinary row, and each meets every $C_i$ once. With
+$50=7^2+1$ vertices this is the Hoffman--Singleton graph~\cite{HS}.
+
+We use three properties of this graph~\cite{Brouwer}. Its independent
+sets of size $15$ form one orbit. The complement of such a set induces
+the graph of disjoint triples of a seven-element set $U$, with full
+automorphism group $S_7$. The stabiliser of the independent set is
+$A_7$. It acts faithfully on the triples, since the full columns have
+distinct neighbourhoods. It therefore induces all even permutations
+of $U$.
+
+\textit{Recovering the ordinary columns.}
+Two distinct triples meet on an ordinary column precisely when they
+have a common neighbour in $G$, that is, when they share two elements.
+Thus each ordinary column gives a $K_4$ on its four ordinary rows.
+These cliques partition the edges of the Johnson graph $J(7,3)$.
+The other three marks of the column are forced. Its four triples lie on twelve distinct full
+columns, so it must meet the remaining three at their matched full rows.
+
+A clique of size four consists either of all four triples in a four-set
+(a \emph{top}), or of four of the five triples through a pair (a
+\emph{star}). For instance, given $123,124$, a further triple is
+$12x$ with $x\notin\{1,2,3,4\}$ or one of $134,234$. The two types
+cannot mix. Taking all tops gives the array of Section~\ref{sevenproof},
+with a top labelled by its complementary triple.
+
+Suppose a star on $P$ omits $z\in U\setminus P$. No two stars can use
+the same pair, since they would share an edge. The six four-sets
+containing $P$ and avoiding $z$ have lost their tops. Conversely, for
+an absent top on $D$ and a pair $Q\subset D$, the edge between the two
+triples of $D$ containing $Q$ must belong to a star on $Q$.
+If $Q$ meets $P$ in one element and avoids $z$, the three absent tops
+on $P\cup Q\cup\{x\}$, for $x\notin P\cup Q\cup\{z\}$, force the star
+on $Q$ to use every element outside $Q$ except $z$.
+A pair disjoint from $P$ is reached through a pair meeting both.
+This gives all $15$ stars on pairs avoiding $z$. Every four-set
+containing $z$ retains its top, since the edge corresponding to a pair
+avoiding $z$ in it cannot be covered by that pair's star. This leaves
+just one further possibility up to the alternating group.
+
+\textit{Realising the second array.}
+In the first array change only the ordinary part of each column
+labelled $T=P\cup\{z\}$, replacing its top by the star on $P$ omitting
+$z$. These stars partition the edges whose two triples avoid $z$,
+according to their common pair. Thus meetings between ordinary rows
+are preserved. The full rows are unchanged.
+For a mixed pair of rows it suffices to consider an ordinary row $X$
+avoiding $z$, since other rows are unchanged. Its ordinary columns
+have labels $U\setminus(X\cup\{z\})$ and $P\cup\{z\}$ for the three
+pairs $P\subset X$. Any two of these four labels, or one of them and
+$X$, are disjoint or share two elements. Hence no two lie on a common
+full column in the recovered graph, ruling out a repeated meeting
+with a full row.
+
+The four ordinary rows on a column form a top if and only if they
+are precisely the rows missed by some ordinary row. This gives $35$
+such columns in the first array and $20$ in the second. The first array
+is symmetric, so transposition cannot identify the two classes.
+
+\textit{Counting labelled arrays.}
+Every automorphism preserving the two sides acts on the recovered
+graph and preserves the independent set. Conversely, such a graph
+automorphism extends uniquely whenever it preserves the partition
+into cliques, since each clique determines its column. All of $A_7$
+preserves the first partition. The second has stabiliser $A_6$, since
+$z$ is the unique element missed by all the star centres.
+Thus the number of labelled arrays is
+\[
+ (50!)^2\left(\frac1{2520}+\frac1{360}\right)=\frac{(50!)^2}{315}.
+ \qquad\square
+\]
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{Brouwer} A.~E.~Brouwer,
+\href{https://aeb.win.tue.nl/drg/graphs/Hoffman-Singleton.html}{Hoffman--Singleton graph},
+\emph{Subgraphs}, part~(b).
+\bibitem{Cheng} M.~Cheng, H.-L.~Fu, J.~Jiang, Y.-H.~Lo and Y.~Miao,
+\href{https://doi.org/10.1007/s10623-013-9849-9}{New bounds on $\overline{2}$-separable codes of length 2},
+Designs, Codes and Cryptography \textbf{74} (2015), 31--40.
+\bibitem{CRWR} A.~F.~Collins, A.~W.~N.~Riasanovsky, J.~C.~Wallace and
+S.~P.~Radziszowski, \href{https://arxiv.org/pdf/1604.01257\#page=12}{Zarankiewicz numbers and bipartite Ramsey numbers},
+Journal of Algorithms and Computation \textbf{47} (2016), 63--78.
+\bibitem{DHS} G.~Damásdi, T.~Héger and T.~Szőnyi,
+\href{https://real.mtak.hu/13977/1/DHSzFIN.pdf}{The Zarankiewicz problem, cages, and geometries},
+Ann. Univ. Sci. Budapest. Eötvös Sect. Math. \textbf{56} (2013), 3--37.
+\bibitem{DDR} J.~Dybizbański, T.~Dzido and S.~Radziszowski,
+\href{https://www.cs.rit.edu/~spr/PUBL/zr14.pdf\#page=7}{On some Zarankiewicz numbers and bipartite Ramsey numbers for quadrilateral},
+Ars Combinatoria \textbf{119} (2015), 275--287.
+\bibitem{Hafner} P.~R.~Hafner,
+\href{https://doi.org/10.37236/1830}{On the graphs of Hoffman--Singleton and Higman--Sims},
+Electronic Journal of Combinatorics \textbf{11} (2004), \#R77.
+\bibitem{HS} A.~J.~Hoffman and R.~R.~Singleton,
+\href{https://doi.org/10.1147/rd.45.0497}{On Moore graphs with diameters 2 and 3},
+IBM Journal of Research and Development \textbf{4} (1960), 497--504.
+\bibitem{Neumann} H.~Neumann,
+\href{https://doi.org/10.1007/BF01899210}{On some finite non-desarguesian planes},
+Archiv der Mathematik \textbf{6} (1954), 36--40.
+\bibitem{Pierce} W.~A.~Pierce,
+\href{https://doi.org/10.1090/S0002-9939-1953-0058985-2}{The impossibility of Fano's configuration in a projective plane with eight points per line},
+Proceedings of the American Mathematical Society \textbf{4} (1953), 908--912.
+\bibitem{RR} A.~J.~Rahilly,
+\href{https://doi.org/10.1017/S1446788700014282}{The existence of Fano subplanes in generalized Hall planes},
+Journal of the Australian Mathematical Society \textbf{16} (1973), 234--238.
+\end{thebibliography}
+\end{document}

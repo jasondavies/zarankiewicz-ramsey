@@ -1,0 +1,42 @@
+\documentclass[border=2pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[diagram]
+\path[use as bounding box] (0,0) rectangle (444,246);
+\node[heading,anchor=west] at (0,6) {(a)\quad Completing the $53\times53$ grid};
+\node[heading,anchor=west] at (231,6) {(b)\quad Missing pairs of ordinary rows};
+% The retained square, restored margins and their common corner.
+\fill[pale] (12,23) rectangle ++(180.2,78.2);
+\fill[apricot] (197.2,23) rectangle ++(13.6,180.2);
+\fill[apricot] (12,208.2) rectangle ++(180.2,13.6);
+\fill[ink!8] (197.2,208.2) rectangle ++(13.6,13.6);
+\draw[boxline] (12,23) rectangle ++(180.2,180.2);
+\draw[boxline] (197.2,23) rectangle ++(13.6,180.2);
+\draw[boxline] (12,208.2) rectangle ++(180.2,13.6);
+\draw[boxline] (197.2,208.2) rectangle ++(13.6,13.6);
+\foreach \lo/\hi/\name in {0/5/A,5/11/B,11/17/C,17/23/D}{
+  \draw[sea,line width=1.5pt] (9,{24+3.4*\lo}) -- (9,{22+3.4*\hi});
+  \node[minor] at (3,{23+1.7*(\lo+\hi)}) {\name};
+  \node at (237,{23+3.5*(\lo+\hi)}) {\name};
+  \fill[pale] ({246+7*\lo},{23+7*\lo}) rectangle ({246+7*\hi},{23+7*\hi});
+}
+\draw[boxline] (246,23) rectangle ++(161,161);
+\draw[boxline,fill=apricot] (414,23) rectangle ++(28,161);
+\foreach \i in {5,11,17} {
+  \draw[boxline] (246,{23+7*\i}) -- (442,{23+7*\i});
+  \draw[boxline] ({246+7*\i},23) -- ++(0,161);
+}
+\input{completion-data}
+\node[minor] at (326.5,195) {Missing-pair matrix $W_{\rm ord}$};
+\node[minor] at (428,195) {$U_{\rm ord}$};
+\node at (343,216) {$W_{\rm ord}=U_{\rm ord}U_{\rm ord}^{\mathsf T}$};
+\fill[ink] (6,239) circle[radius=1.6pt];
+\node[anchor=west] at (12,239) {401 retained marks};
+\fill[restore] (110,237) rectangle ++(4,4);
+\node[anchor=west] at (119,239) {Restored margins};
+\fill[sea] (234,237) rectangle ++(4,4);
+\node[anchor=west] at (243,239) {Same group};
+\fill[restore] (319,237) rectangle ++(4,4);
+\node[anchor=west] at (328,239) {One column per group};
+\end{tikzpicture}
+\end{document}
