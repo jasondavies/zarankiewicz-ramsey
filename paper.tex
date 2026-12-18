@@ -938,8 +938,14 @@ lies between $s^2-\lceil s/3\rceil$ and $s^2-1$. For $s=v^2$ the
 upper endpoint falls to $s^2-1-\lfloor(v-1)/2\rfloor$. Can one
 determine the second term in the best saving from this test?
 
+\paragraph{Related work.}
+The companion paper \emph{Completing rectangle-free arrays to projective
+planes} extends the criterion of Section~\ref{criterion} to rectangular
+arrays where some degrees can fall below $q$. It uses the same blocks to
+construct arrays that admit no completion.
+
 \paragraph{Formal verification.}
-The Lean 4.37.0 companion proves the main bounds and equality results,
+The Lean 4.37.0 formalisation proves the main bounds and equality results,
 including the two examples in Appendix~\ref{fifty}. The classification
 up to permutations uses the plane and graph results of
 \cite{Pierce,HS,Brouwer} as hypotheses. The count of labelled arrays is
