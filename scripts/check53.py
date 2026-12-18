@@ -1,4 +1,4 @@
-"""Independent integer checks for proof53.md. Run with python3 check53.py."""
+"""Independent integer checks for paper/proof53.md. Run with python3 scripts/check53.py."""
 
 from itertools import combinations, product
 

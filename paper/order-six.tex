@@ -1,18 +1,28 @@
+\pdfoutput=1
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
 \usepackage[margin=27mm]{geometry}
-\usepackage[hidelinks,pdftitle={A local obstruction at order six}]{hyperref}
+\usepackage[hidelinks,pdfauthor={Jason Davies},pdftitle={A local obstruction at order six}]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 \setlength{\abovedisplayskip}{7pt}
 \setlength{\belowdisplayskip}{7pt}
 \clubpenalty=10000
 \widowpenalty=10000
+\title{A local obstruction at order six}
+\author{Jason Davies\thanks{\href{mailto:jason@jasondavies.com}{\nolinkurl{jason@jasondavies.com}}}}
+\date{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\LARGE\bfseries\@title\par}
+  \vspace{5pt}
+  {\large\@author\par}
+  \end{center}}
+\makeatother
 \begin{document}
-\begin{center}
-{\LARGE\bfseries A local obstruction at order six}
-\end{center}
+\maketitle
 \textbf{Proposition.} \emph{A rectangle-free $36\times36$ array has at
 most $223$ marks. Thus $z(36,36;2,2)\le223$.}
 
@@ -146,8 +156,11 @@ zero contradicts the two required partitions. \hfill$\square$
 
 \textbf{Verification.}
 The Lean theorem \texttt{upper36} verifies the proof, including the
-finite check. Run \texttt{python3 check36.py} to reproduce the table.
+finite check. Run \texttt{python3 scripts/check36.py} to reproduce the table.
 The script also checks all $6\,240$ labelled one-factorisations of $K_8$.
 Only $30$ allow a partner at each factor, with that factor shared and
 the remaining partitions compatible. No two of the $30$ can be partners.
+
+\textbf{Use of AI.} Jason Davies directed the work. OpenAI's Codex assisted
+with the proof, the enumeration, the Lean formalisation and this note.
 \end{document}

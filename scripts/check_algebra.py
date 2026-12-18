@@ -1,6 +1,6 @@
 """Algebra checks for Lemma 2, Theorems 4 and 5 and Section 7.
 
-These SymPy checks cover selected identities and sign estimates. See LEAN.md
+These SymPy checks cover selected identities and sign estimates. See README.md
 for the scope of the independent Lean proofs.
 """
 
@@ -189,7 +189,7 @@ thresholds = [next(k for k in range(1, 53) if condition(k, d) > 0)
 assert thresholds == [7, 11, 14, 19, 23, 27, 32, 38, 43, 49]
 
 
-source = Path(__file__).with_name("paper.tex").read_text()
+source = (Path(__file__).resolve().parents[1] / "paper" / "zarankiewicz-ramsey.tex").read_text()
 
 
 def table_row(label):

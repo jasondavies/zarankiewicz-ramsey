@@ -1,0 +1,334 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds"
+  description: >-
+    For every prime power q, a square of side q²+q−3 contains at most q³+2q²−6q+2 marks
+    without a rectangle, and this maximum is attained. This answers Conjecture 5 of
+    Dybizbański, Dzido and Radziszowski. We bound the extremal size for further deletions,
+    including a growing number of deleted rows and columns, and characterise equality for
+    deleted subplanes. For every integer q ≥ 7 the bipartite Ramsey number of a
+    quadrilateral is at most q²+q−⌊x²−x/3⌋, where x is the positive cube root of q. A
+    family of dense examples limits what counting one colour class at a time can prove.
+  authors: ["Jason Davies"]
+  responsible_maintainers: ["Jason Davies"]
+  license: "Apache-2.0"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C55", "05B25", "51E15"]
+
+sources:
+  - title: "Zarankiewicz numbers near projective planes and bipartite Ramsey bounds"
+    authors: ["Jason Davies"]
+    type: original-proof
+    relationship: other
+    location: "paper/zarankiewicz-ramsey.tex"
+    license: "Apache-2.0"
+    note: >-
+      The paper and the accompanying Lean development present the counting argument,
+      reconstruction theorems and Ramsey bounds. The order-six supplement is in
+      paper/order-six.tex.
+  - title: "On some Zarankiewicz numbers and bipartite Ramsey numbers for quadrilateral"
+    authors: ["J. Dybizbański", "T. Dzido", "S. Radziszowski"]
+    type: article
+    relationship: background
+    id: "https://www.cs.rit.edu/~spr/PUBL/zr14.pdf"
+    location: "Ars Combinatoria 119 (2015), 275–287, Table 1 and Conjecture 5"
+    note: >-
+      The four-deletion conjecture, matching construction and small incidence counts. The
+      proofs of the upper bound and of reconstruction are given here.
+  - title: "The Zarankiewicz problem, cages, and geometries"
+    authors: ["G. Damásdi", "T. Héger", "T. Szőnyi"]
+    type: article
+    relationship: background
+    id: "https://real.mtak.hu/13977/1/DHSzFIN.pdf"
+    location: "Ann. Univ. Sci. Budapest. Eötvös Sect. Math. 56 (2013), 3–37"
+    note: >-
+      Theorem 3.1 gives the plane bound at side q²+q+1.
+  - title: "New bounds on 2̅-separable codes of length 2"
+    authors: ["M. Cheng", "H.-L. Fu", "J. Jiang", "Y.-H. Lo", "Y. Miao"]
+    type: article
+    relationship: background
+    id: "doi:10.1007/s10623-013-9849-9"
+    location: "Designs, Codes and Cryptography 74 (2015), 31–40, Theorem 4.1"
+    note: >-
+      Lower bounds from deleting small incidence configurations.
+  - title: "The impossibility of Fano's configuration in a projective plane with eight points per line"
+    authors: ["W. A. Pierce"]
+    type: article
+    relationship: background
+    id: "doi:10.1090/S0002-9939-1953-0058985-2"
+    location: "Proceedings of the American Mathematical Society 4 (1953), 908–912"
+    note: >-
+      Used as an explicit hypothesis for the classification in Appendix A.
+  - title: "On Moore graphs with diameters 2 and 3"
+    authors: ["A. J. Hoffman", "R. R. Singleton"]
+    type: article
+    relationship: background
+    id: "doi:10.1147/rd.45.0497"
+    location: "IBM Journal of Research and Development 4 (1960), 497–504"
+    note: >-
+      Part of the graph input for the classification in Appendix A.
+  - title: "Hoffman–Singleton graph"
+    authors: ["A. E. Brouwer"]
+    type: web page
+    relationship: background
+    id: "https://aeb.win.tue.nl/drg/graphs/Hoffman-Singleton.html"
+    location: "Subgraphs, part (b)"
+    note: "Stabilisers and orbits used in the graph input for the classification."
+
+related_formalizations:
+  - id: "Completing rectangle-free arrays to projective planes"
+    relationship: other
+    note: >-
+      The companion project projective-plane-completion shares some incidence
+      definitions, reconstruction arguments and examples. Each repository
+      contains all its own proofs and depends directly only on Mathlib.
+
+status:
+  scope: >-
+    The comparison covers the main deletion bounds, exact values, the reconstruction
+    criterion at four deletions, the equivalence for deleted subplanes, the Ramsey bounds
+    and density obstructions, and the supplement on side 36. The proof library also
+    verifies the two examples at side 50 and their inequivalence. The full list of audited
+    declarations is in validation/Axioms.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6 (OpenAI)"]
+      framework: "Codex"
+      tool_setup: >-
+        Lean 4.37.0 and Mathlib v4.37.0 for the proofs, Python and SymPy
+        for independent finite and algebraic checks, and pdfLaTeX for the paper.
+  notes: >-
+    Jason Davies initiated and directed the investigation. Codex contributed to the
+    mathematical arguments, formalisation, manuscript, checks and repository packaging.
+    The deliberate placeholders in Challenge.lean are excluded from the proof counts.
+
+fidelity:
+  divergences: >-
+    The exact value z(50) = 365 is unconditional. In Appendix A the classification up to
+    row and column permutations uses two external inputs. The Lean statement
+    Fifty.classification assumes Pierce's exclusion of a Fano subplane in a plane of order
+    seven and the graph labelling consequence of Hoffman–Singleton and Brouwer. The final
+    count of labelled arrays is on paper. The comparator omits the conditional
+    classification. The numerical Ramsey bound uses a real cube-root witness. The density
+    obstructions concern the single-colour counting method only.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    The manuscript and formal statements received several rounds of AI-assisted review.
+    The local checks include Lean kernel replay and statement comparison with NanoDa
+    and con-ron as additional kernels. No independent human peer review is claimed.
+
+alignment:
+  namespace: "ZarRamsey"
+  statements:
+    - source: "Theorem 1"
+      lean: "ZarRamsey.four"
+      module: "ZarRamsey.Families"
+      status: proved
+      note: >-
+        Four deletions leave at most the baseline plus 9 marks at every integer order q ≥
+        2.
+    - source: "Theorem 1"
+      lean: "ZarRamsey.five"
+      module: "ZarRamsey.Families"
+      status: proved
+      note: >-
+        For five deletions the excess is at most 12 whenever q ≥ 2.
+    - source: "Theorem 1"
+      lean: "ZarRamsey.six"
+      module: "ZarRamsey.Endpoint"
+      status: proved
+      note: >-
+        For six deletions the excess is at most 16 whenever q ≥ 4.
+    - source: "Theorem 1"
+      lean: "ZarRamsey.seven"
+      module: "ZarRamsey.Tables"
+      status: proved
+      note: >-
+        For seven deletions the excess is at most 21 whenever q ≥ 4.
+    - source: "Theorem 1 and Conjecture 5 of Dybizbański, Dzido and Radziszowski"
+      lean: "ZarRamsey.conjecture5"
+      module: "ZarRamsey.Constructions"
+      status: proved
+      note: >-
+        For every prime power q, a largest rectangle-free set on the square of side q²+q−3
+        has q³+2q²−6q+2 marks.
+    - source: "Theorem 1"
+      lean: "ZarRamsey.exactFive"
+      module: "ZarRamsey.Constructions"
+      status: proved
+      note: >-
+        The five-deletion upper bound is attained for every prime power.
+    - source: "Theorem 1"
+      lean: "ZarRamsey.exactSix"
+      module: "ZarRamsey.Constructions"
+      status: proved
+      note: >-
+        The six-deletion upper bound is attained for every prime power at least 4.
+    - source: "Theorem 1"
+      lean: "ZarRamsey.sevenGap"
+      module: "ZarRamsey.More"
+      status: proved
+      note: >-
+        At prime powers at least 4, the seven-deletion optimum is within one mark of the
+        upper bound.
+    - source: "Theorem 1"
+      lean: "ZarRamsey.sevenBinary"
+      module: "ZarRamsey.More"
+      status: proved
+      note: >-
+        Every power of two at least 4 attains the seven-deletion upper bound.
+    - source: "Theorem 1 and Section 3.1"
+      lean: "ZarRamsey.sevenOddSquare"
+      module: "ZarRamsey.Fano"
+      status: proved
+      note: >-
+        For squares of odd prime powers a Hall plane attains the seven-deletion upper
+        bound.
+    - source: "Section 6.3"
+      lean: "ZarRamsey.exact50"
+      module: "ZarRamsey.Hoffman"
+      status: proved
+      note: >-
+        At side 50 the exact maximum is 365, without any classification hypothesis.
+    - source: "Sections 1 and 7"
+      lean: "ZarRamsey.exact53"
+      module: "ZarRamsey.More"
+      status: proved
+      note: >-
+        The exact maximum at side 53 is 401.
+    - source: "Section 7"
+      lean: "ZarRamsey.exact69"
+      module: "ZarRamsey.More"
+      status: proved
+      note: >-
+        The exact maximum at side 69 is 594.
+    - source: "Corollary 3"
+      lean: "ZarRamsey.fixedDeletion"
+      module: "ZarRamsey.More"
+      status: proved
+      note: >-
+        For any fixed r ≥ 4 and sufficiently large integer q, the minimum of the integer
+        pair-count bounds at size r bounds the excess.
+    - source: "Section 4"
+      lean: "ZarRamsey.powersThree"
+      module: "ZarRamsey.Subfield"
+      status: proved
+      note: >-
+        At powers of three the excesses for 9, 10 and 12 deletions are exactly 29, 34 and
+        45 from orders 26, 34 and 52 respectively.
+    - source: "Theorem 4"
+      lean: "ZarRamsey.uniformUpper"
+      module: "ZarRamsey.Uniform"
+      status: proved
+      note: >-
+        For r = s²+s+1 ≥ 10 with s real and q ≥ s(s+1)² the excess is at most the integer
+        part of r(s+1).
+    - source: "Theorem 4"
+      lean: "ZarRamsey.integralOrder"
+      module: "ZarRamsey.Uniform"
+      status: proved
+      note: >-
+        Under the real bound's hypotheses, equality before rounding forces s to be an
+        integer.
+    - source: "Theorem 5"
+      lean: "ZarRamsey.Recovery.fourDeletion"
+      module: "ZarRamsey.FourDeletion"
+      status: proved
+      note: >-
+        At the four-deletion bound the array completes uniquely, every old cell is
+        unchanged and the omitted block is a near-pencil.
+    - source: "Theorem 5"
+      lean: "ZarRamsey.Recovery.fourIffPlane"
+      module: "ZarRamsey.FourDeletion"
+      status: proved
+      note: >-
+        At any integer order q ≥ 2, the four-deletion bound is sharp exactly when a plane
+        of that order exists.
+    - source: "Theorems 4 and 5"
+      lean: "ZarRamsey.uniformSubplane"
+      module: "ZarRamsey.Uniform"
+      status: proved
+      note: >-
+        For integer s ≥ 3 and q ≥ s(s+1)², the incidences of an order-s subplane bound the
+        excess.
+    - source: "Theorem 5"
+      lean: "ZarRamsey.exact_iff_subplane"
+      module: "ZarRamsey.Converse"
+      status: proved
+      note: >-
+        For s = 2 and q ≥ 8, or s ≥ 3 and q ≥ s(s+1)², equality holds precisely when some
+        plane contains such a subplane.
+    - source: "Theorem 5"
+      lean: "ZarRamsey.sevenDichotomy"
+      module: "ZarRamsey.Converse"
+      status: proved
+      note: >-
+        For prime powers q ≥ 8 the seven-deletion excess is 21 or 20 according as a plane
+        containing a Fano subplane exists or does not.
+    - source: "Sections 1 and 7"
+      lean: "ZarRamsey.noSevenColouring"
+      module: "ZarRamsey.Ramsey"
+      status: proved
+      note: >-
+        Every seven-colouring of a 53 by 53 grid contains a monochromatic rectangle.
+    - source: "Corollary 6"
+      lean: "ZarRamsey.saving_spec"
+      module: "ZarRamsey.Saving"
+      status: proved
+      note: >-
+        The nonnegative saving satisfies d³+qd < q² and the next integer fails the test.
+    - source: "Section 7"
+      lean: "ZarRamsey.savingCube"
+      module: "ZarRamsey.Saving"
+      status: proved
+      note: >-
+        When q = s³ with s ≥ 2, the saving is s² minus the ceiling of s/3.
+    - source: "Corollary 6"
+      lean: "ZarRamsey.ramseySaving"
+      module: "ZarRamsey.Saving"
+      status: proved
+      note: >-
+        For q ≥ 7 every q-colouring at side q²+q−d forces a monochromatic rectangle.
+    - source: "Corollary 6"
+      lean: "ZarRamsey.ramseyFloor"
+      module: "ZarRamsey.Saving"
+      status: proved
+      note: >-
+        One may take the explicit saving given by the floor of x²−x/3, where x is the
+        positive cube root of q.
+    - source: "Proposition 7"
+      lean: "ZarRamsey.subfieldDensity"
+      module: "ZarRamsey.Sharpness"
+      status: proved
+      note: >-
+        For q = s³ with s a prime power there are rectangle-free squares denser than 1/q
+        at all positive sides up to q²+q−s².
+    - source: "Section 7"
+      lean: "ZarRamsey.Recovery.nestedDensity"
+      module: "ZarRamsey.Nested"
+      status: proved
+      note: >-
+        At q = t⁶ nested subplanes extend that interval by the integer part of (t−1)/2.
+    - source: "Order-six supplement"
+      lean: "ZarRamsey.upper36"
+      module: "ZarRamsey.OrderSix"
+      status: proved
+      note: >-
+        A rectangle-free square of side 36 has at most 223 marks. The finite step uses
+        kernel reduction.
+
+acknowledgements: "Lean, Mathlib and the Palomar template maintainers."

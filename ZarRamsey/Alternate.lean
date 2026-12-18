@@ -17,7 +17,7 @@ open BitArray Recovery
 /- The first 15 labels are the even translates of the binary Fano plane.
 Then come the 35 triples on seven letters, in lexicographic order.
 Each triple is encoded by its characteristic bits, each Fano plane by
-the bits for its seven triples. The data are reproduced in check50.py. -/
+the bits for its seven triples. The data are reproduced in scripts/check50.py. -/
 def triple (i : ℕ) : ℕ :=
   [7,11,19,35,67,13,21,37,69,25,41,73,49,81,97,14,22,38,70,26,42,74,50,
     82,98,28,44,76,52,84,100,56,88,104,112].getD i 0

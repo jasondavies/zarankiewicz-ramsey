@@ -1,0 +1,2 @@
+Verified 365 marks, 1,155 meeting pairs and 70 missing pairs on the 50 by 50 grid.
+Verified 140 cliques, eight partitions and the two counts of 35 and 20 tops.

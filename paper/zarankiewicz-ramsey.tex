@@ -1,9 +1,10 @@
+\pdfoutput=1
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype,booktabs,graphicx}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage[margin=26mm]{geometry}
-\usepackage[hidelinks,pdftitle={Zarankiewicz numbers near projective planes and bipartite Ramsey bounds}]{hyperref}
+\usepackage[hidelinks,pdfauthor={Jason Davies},pdftitle={Zarankiewicz numbers near projective planes and bipartite Ramsey bounds}]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 \renewcommand{\arraystretch}{1.12}
@@ -11,15 +12,24 @@
 \allowdisplaybreaks[1]
 \raggedbottom
 \newcommand{\gap}{\Delta}
+\title{Zarankiewicz numbers near projective planes\\[3pt] and bipartite Ramsey bounds}
+\author{Jason Davies\thanks{\href{mailto:jason@jasondavies.com}{\nolinkurl{jason@jasondavies.com}}}}
+\date{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+  {\LARGE\bfseries\@title\par}
+  \vspace{5pt}
+  {\large\@author\par}
+  \end{center}}
+\makeatother
 \begin{document}
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
 \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
 \clubpenalty=10000
 \widowpenalty=10000
-\begin{center}
-{\LARGE\bfseries Zarankiewicz numbers near projective planes\\[3pt] and bipartite Ramsey bounds}
-\end{center}
+\maketitle
 \begin{abstract}
 Let $z(n)$ be the maximum number of marks in a rectangle-free square of
 side $n$, and put $N=q^2+q+1$. For every prime power $q$ we prove
@@ -38,18 +48,16 @@ that bounds the size of each colour class separately.
 \end{abstract}
 
 \section{The deletion problem}
-The Zarankiewicz number $z(m,n)=z(m,n;2,2)$ is the maximum number
-of marks in an $m\times n$ array with no four marks at the corners of a
-rectangle, or equivalently the maximum number of edges in a $C_4$-free
-subgraph of $K_{m,n}$. Write $z(n)=z(n,n)$.
+Write $z(m,n)=z(m,n;2,2)$ for the maximum number of marks in an
+$m\times n$ array with no marked rectangle, equivalently the maximum
+size of a $C_4$-free subgraph of $K_{m,n}$. Put $z(n)=z(n,n)$.
 
-A projective plane of order $q$ has $N=q^2+q+1$ points and $N$ lines.
-Each line contains $q+1$ points, each point lies on $q+1$ lines, and
-any two points determine a unique line. Its incidence matrix attains
+A projective plane of order $q$ has $N=q^2+q+1$ points and as many
+lines. Each line has $q+1$ points, each point lies on $q+1$ lines and
+each pair of points determines one line. Its incidence matrix attains
 $z(N)=(q+1)N$ \cite[Theorem~3.1]{DHS}. Deleting $b$ points and $c$
 lines with $e$ mutual incidences leaves $(q+1)(N-b-c)+e$ marks.
-How many points and lines can we delete while keeping this construction
-optimal? When can the plane be recovered from the remaining array?
+When is this optimal, and can we recover the plane?
 
 For $b=c=r$, Dybizbański, Dzido and Radziszowski
 \cite[Theorems 2--4]{DDR} proved the deletion formula for
@@ -82,12 +90,10 @@ The values $z(r)$ are classical \cite[Table~1]{DDR}. At $q=7$ we obtain
  z(53)=401,\quad z(52)=388,\quad z(51)=376,\quad z(50)=365.
 \]
 
-For example, seven rectangle-free colour classes cover at most
-$7\cdot401=2807$ cells of a $53\times53$ array, two short of the total.
-Theorem~4 allows the number of deletions to grow with $q$ and yields
-the Ramsey bound in Corollary~6. Theorem~5 recovers the plane for
-four deletions and for deleted subplanes. Section~\ref{sevenproof}
-and Appendix~\ref{fifty} explain the exception at side $50$.
+Seven rectangle-free classes cover at most $7\cdot401=2807$ of the
+$2809$ cells at side $53$. Theorem~4 treats growing deletion sizes,
+giving Corollary~6. Theorem~5 recovers the plane for four deletions
+and deleted subplanes. Appendix~\ref{fifty} explains the exception at side $50$.
 
 \section{Two counts and an equality test}\label{counts}
 A row and a column are incident if their cell is marked. Two rows
@@ -949,7 +955,12 @@ The Lean 4.37.0 formalisation proves the main bounds and equality results,
 including the two examples in Appendix~\ref{fifty}. The classification
 up to permutations uses the plane and graph results of
 \cite{Pierce,HS,Brouwer} as hypotheses. The count of labelled arrays is
-given here. See \texttt{LEAN.md} for the scope and build instructions.
+given here. See \texttt{README.md} for the scope and build instructions.
+
+\paragraph{Use of AI.}
+Jason Davies initiated and directed the investigation. OpenAI's Codex
+assisted with the mathematics, the Lean proofs and the preparation
+and revision of this manuscript.
 
 \appendix
 \section{The two extremal arrays of side 50}\label{fifty}

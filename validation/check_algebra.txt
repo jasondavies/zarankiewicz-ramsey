@@ -1,0 +1,15 @@
+Square deletion and density identities verified.
+Degree and range identities verified.
+Deviation identities and final coefficient signs verified.
+Small-order Ramsey table verified against the deletion bounds.
+Ramsey identities verified. First orders for r = 4 to 13: [7, 11, 14, 19, 23, 27, 32, 38, 43, 49]
+q, previous cubic saving below q^2+q, new saving below q^2+q
+32 8 9
+38 9 10
+43 10 11
+49 11 12
+52 11 12
+105 19 20
+512 57 61
+5324 276 299
+1000000 9084 9966

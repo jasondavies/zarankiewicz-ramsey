@@ -1,0 +1,21 @@
+P 0 terms 25 min 4 constant 105375252
+P 1 terms 20 min 16 constant 159308896
+P 2 terms 20 min 16 constant 215105712
+P 3 terms 12 min 64 constant 6687040
+P 4 terms 6 min 64 constant 65856
+17 21 minimum G 295
+22 49 minimum G 112
+50 279 minimum G 21024
+Minimum coefficient at each z degree from 0 to 8 [334800, 1090032, 1399136, 959224, 389844, 96624, 14232, 1128, 36]
+17 21 s = 1 minimum G = 295
+22 49 s = 2 minimum G = 112
+50 93 s = 4 minimum G = 7384
+94 161 s = 5 minimum G = 66336
+e 215 69312 minimum 1
+n-e 153 14608 minimum 1
+D 363 132864 minimum 1
+A 428 988672 minimum 1
+gap 153 9584 minimum 1
+C 133 4544 minimum 2
+left 422 988672 minimum 1
+right 422 928768 minimum 1

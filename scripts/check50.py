@@ -138,7 +138,7 @@ def check_partitions():
     assert len(partitions) == 8
     planes = fano_planes()
     # The two lists are the only precomputed data in the second Lean witness.
-    source = Path(__file__).with_name('ZarRamsey').joinpath('Alternate.lean').read_text()
+    source = (Path(__file__).resolve().parents[1] / 'ZarRamsey' / 'Alternate.lean').read_text()
     for name, masks in [
         ('triple', [sum(1 << (i-1) for i in x) for x in triples]),
         ('lines', [sum(1 << i for i, x in enumerate(triples) if x in p) for p in planes])

@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZarRamsey.four",
+    "ZarRamsey.five",
+    "ZarRamsey.six",
+    "ZarRamsey.seven",
+    "ZarRamsey.conjecture5",
+    "ZarRamsey.exactFive",
+    "ZarRamsey.exactSix",
+    "ZarRamsey.sevenGap",
+    "ZarRamsey.sevenBinary",
+    "ZarRamsey.sevenOddSquare",
+    "ZarRamsey.exact50",
+    "ZarRamsey.exact53",
+    "ZarRamsey.exact69",
+    "ZarRamsey.fixedDeletion",
+    "ZarRamsey.powersThree",
+    "ZarRamsey.uniformUpper",
+    "ZarRamsey.integralOrder",
+    "ZarRamsey.Recovery.fourDeletion",
+    "ZarRamsey.Recovery.fourIffPlane",
+    "ZarRamsey.uniformSubplane",
+    "ZarRamsey.exact_iff_subplane",
+    "ZarRamsey.sevenDichotomy",
+    "ZarRamsey.noSevenColouring",
+    "ZarRamsey.saving_spec",
+    "ZarRamsey.savingCube",
+    "ZarRamsey.ramseySaving",
+    "ZarRamsey.ramseyFloor",
+    "ZarRamsey.subfieldDensity",
+    "ZarRamsey.Recovery.nestedDensity",
+    "ZarRamsey.upper36"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

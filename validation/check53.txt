@@ -1,0 +1,3 @@
+Minimum gap and corresponding h, k (124, 31, 31)
+Verified a rectangle-free set of 401 cells.
+Seven colours cover at most 2807 of 2809 cells.

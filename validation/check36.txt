@@ -1,0 +1,3 @@
+Verified the degree inequalities for all admissible deviations.
+All eight choices give 42 allowed matchings, 52 partitions and no compatible pair.
+Of 6,240 one-factorisations, 30 pass all seven local tests. No two are compatible.
